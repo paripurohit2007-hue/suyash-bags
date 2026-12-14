@@ -42,7 +42,7 @@
         </nav>
 
         <div class="header-actions">
-          <button id="header-bag-btn" type="button" data-nav-view="bag" class="header-action-btn">
+          <button id="header-bag-btn" type="button" data-open-bag-drawer class="header-action-btn" aria-haspopup="dialog" aria-controls="bag-drawer">
             <span class="material-symbols-outlined icon-md" aria-hidden="true">shopping_bag</span>
             <span id="header-bag-label" class="t-label-lg tabular-nums">Bag (3)</span>
           </button>
@@ -783,6 +783,85 @@
         </div>
       </section>
 
+      <!-- Interactive "What Fits Inside?" Capacity Simulator Section -->
+      <section id="capacity-simulator" class="cap-sim-section" aria-labelledby="cap-sim-heading">
+        <div class="cap-sim-header">
+          <div>
+            <span class="badge-pill t-label-md">Interactive Packing Guide</span>
+            <h2 id="cap-sim-heading" class="t-display-lg cap-sim-serif-title">
+              Pack &amp; Compare: <em>What Fits Inside?</em>
+            </h2>
+            <p class="t-body-md text-muted">
+              Toggle your everyday essentials below to preview real-world capacity across all four silhouettes.
+            </p>
+          </div>
+          <div id="cap-total-badge" class="cap-total-pill t-label-md tabular-nums">
+            <span class="material-symbols-outlined icon-sm" aria-hidden="true">luggage</span>
+            <span id="cap-selected-summary">3 items &middot; 9.2L estimated load</span>
+          </div>
+        </div>
+
+        <!-- 8 Item Toggle Chips -->
+        <div id="cap-items-grid" class="cap-items-grid" role="group" aria-label="Select everyday items to pack">
+          <button type="button" class="cap-chip is-selected" data-pack-id="laptop-16" aria-pressed="true">
+            <span class="material-symbols-outlined icon-md" aria-hidden="true">laptop_mac</span>
+            <span>16&quot; Laptop</span>
+          </button>
+          <button type="button" class="cap-chip" data-pack-id="tablet-13" aria-pressed="false">
+            <span class="material-symbols-outlined icon-md" aria-hidden="true">tablet_mac</span>
+            <span>13&quot; Tablet</span>
+          </button>
+          <button type="button" class="cap-chip" data-pack-id="bottle-1l" aria-pressed="false">
+            <span class="material-symbols-outlined icon-md" aria-hidden="true">local_drink</span>
+            <span>1L Water Bottle</span>
+          </button>
+          <button type="button" class="cap-chip is-selected" data-pack-id="tech-pouch" aria-pressed="true">
+            <span class="material-symbols-outlined icon-md" aria-hidden="true">cable</span>
+            <span>Charger &amp; Tech Pouch</span>
+          </button>
+          <button type="button" class="cap-chip is-selected" data-pack-id="notebook" aria-pressed="true">
+            <span class="material-symbols-outlined icon-md" aria-hidden="true">menu_book</span>
+            <span>Hardcover Notebook</span>
+          </button>
+          <button type="button" class="cap-chip" data-pack-id="headphones" aria-pressed="false">
+            <span class="material-symbols-outlined icon-md" aria-hidden="true">headphones</span>
+            <span>Over-Ear Headphones</span>
+          </button>
+          <button type="button" class="cap-chip" data-pack-id="clothes-2d" aria-pressed="false">
+            <span class="material-symbols-outlined icon-md" aria-hidden="true">checkroom</span>
+            <span>Weekend Clothes (2 Days)</span>
+          </button>
+          <button type="button" class="cap-chip" data-pack-id="umbrella" aria-pressed="false">
+            <span class="material-symbols-outlined icon-md" aria-hidden="true">umbrella</span>
+            <span>Compact Umbrella</span>
+          </button>
+        </div>
+
+        <div class="cap-sim-body">
+          <!-- 4 Live Animated Bag Capacity Bars -->
+          <div id="cap-meters-list" class="cap-meters-list"></div>
+
+          <!-- Best Match Spotlight Card -->
+          <aside class="cap-match-card" aria-live="polite">
+            <span class="badge-pill t-label-md">Ideal Silhouette Match</span>
+            <div class="cap-match-media">
+              <img id="cap-best-img" src="images/bag_commuter_pack.jpg" alt="Ridgeline Commuter Pack 22L">
+            </div>
+            <div class="cap-match-copy">
+              <h3 id="cap-best-title" class="t-headline-md">Ridgeline Commuter Pack 22L</h3>
+              <p id="cap-best-status" class="t-label-md cap-status-text">Comfortable Everyday Fit &middot; 42% Full</p>
+              <p id="cap-best-desc" class="t-body-sm text-muted">
+                Carries your 16&quot; laptop in its suspended sleeve with room left for daily pouches and layers.
+              </p>
+            </div>
+            <button id="cap-best-view-btn" type="button" class="btn btn-primary btn-plum-pill btn-full">
+              <span>View Best Match</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </aside>
+        </div>
+      </section>
+
       <!-- Craft & Deep Plum Trust Strip -->
       <section class="guarantee-strip trust-plum-bar" aria-label="Brand guarantees">
         <div
@@ -1468,6 +1547,44 @@
         </button>
       </div>
     </div>
+  </div>
+
+  <!-- Slide-Over Glassmorphic "Your Carry Bag" Drawer -->
+  <div id="bag-drawer-backdrop" class="bag-drawer-backdrop hidden" aria-hidden="true">
+    <aside
+      id="bag-drawer"
+      class="bag-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-bag-title"
+    >
+      <header class="bag-drawer-header">
+        <div class="bag-drawer-title-group">
+          <h2 id="drawer-bag-title" class="t-headline-md">Your Carry Bag</h2>
+          <span id="drawer-bag-count" class="badge-pill t-label-md tabular-nums">3 items</span>
+        </div>
+        <button id="bag-drawer-close" type="button" class="qv-close-btn bag-drawer-close-btn" aria-label="Close carry bag drawer">
+          <span class="material-symbols-outlined icon-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="bag-drawer-body">
+        <div id="drawer-bag-list" class="bag-drawer-list"></div>
+
+        <div id="drawer-wishlist-section" class="drawer-wishlist-section hidden">
+          <h3 class="t-label-md text-muted drawer-section-label">Saved to Wishlist</h3>
+          <div id="drawer-wishlist-list" class="drawer-wishlist-list"></div>
+        </div>
+      </div>
+
+      <footer class="bag-drawer-footer">
+        <p id="drawer-wa-feedback" class="t-body-sm text-success drawer-wa-feedback hidden" role="status"></p>
+        <button id="drawer-whatsapp-btn" type="button" class="btn btn-primary btn-plum-pill btn-full">
+          <span class="material-symbols-outlined icon-md" aria-hidden="true">chat</span>
+          <span>Send Order Inquiry via WhatsApp</span>
+        </button>
+      </footer>
+    </aside>
   </div>
 
   <!-- Suyash AI Bag Concierge Chatbot -->

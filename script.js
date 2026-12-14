@@ -574,6 +574,9 @@
   }
 
   function renderBag() {
+    if (typeof onRenderBagDrawer === 'function') {
+      onRenderBagDrawer();
+    }
     bagItemsList.innerHTML = '';
     let subtotal = 0;
     let totalQty = 0;
@@ -639,6 +642,8 @@
   let qvLastTrigger = null;
   let onModelColorChange = null;
   let onOpenProduct360 = null;
+  let onRenderBagDrawer = null;
+  let openBagDrawerFn = null;
 
   function syncColorUI(productId) {
     const item = CATALOG[productId];
@@ -703,6 +708,9 @@
     wishlist[productId] = !wishlist[productId];
     syncWishlistUI(productId);
     saveState();
+    if (typeof onRenderBagDrawer === 'function') {
+      onRenderBagDrawer();
+    }
   }
 
   function showAddButtonFeedback(btn) {
@@ -3066,19 +3074,16 @@
 
     if (!widgetEl || !panelEl || !fabEl || !messagesEl || !formEl || !inputEl) return;
 
-    const CHAT_STORAGE_KEY = 'suyash_ai_chat_v1';
+    const CHAT_STORAGE_KEY = 'suyash_ai_chat_v2';
     let isOpen = false;
     let isResponding = false;
     let lastProductIds = ['commuter-pack'];
     let history = [];
 
     const DEFAULT_CHIPS = [
-      'Best for 16" laptop',
-      '3-day weekend trip',
-      'Weather-sealed materials',
-      'Any promo codes?',
-      'Review my bag',
-      'Compare all bags'
+      'Best for college & laptop',
+      'Weekend travel bag',
+      'Minimal daily carry'
     ];
 
     function addBagItem(id) {
@@ -3120,7 +3125,7 @@
         totalQty += qty;
         subtotal += item.price * qty;
         const color = selectedColors[id] || item.defaultColor;
-        lines.push('• ' + qty + '× ' + item.name + ' (' + color + ') — ' + formatCurrency(item.price * qty));
+        lines.push('• ' + qty + '× ' + item.name + ' (' + color + ')');
       });
 
       const discount = promoApplied ? subtotal * 0.15 : 0;
@@ -3170,33 +3175,28 @@
           const summary = summarizeBag();
           return {
             text:
-              'Added ' + target.name + ' (' + color + ') to your bag!\n' +
-              'Your bag now has ' + summary.totalQty + (summary.totalQty === 1 ? ' item' : ' items') +
-              ' · Estimated total: ' + formatCurrency(summary.total) + '.',
+              'Added ' + target.name + ' (' + color + ') to your carry bag!\n' +
+              'Your carry bag now holds ' + summary.totalQty + (summary.totalQty === 1 ? ' item' : ' items') + '.',
             products: [targetId],
             actions: [
-              { label: 'Review Bag & Checkout', type: 'open-bag' },
-              { label: 'Apply SUYASH15 (15% off)', type: 'apply-promo' }
+              { label: 'Open Recommended Bag →', type: 'open-qv', productId: targetId },
+              { label: 'Open Carry Bag', type: 'open-bag' }
             ],
-            chips: ['Apply SUYASH15', 'Review my bag', 'Inspect in 360°']
+            chips: ['Best for college & laptop', 'Weekend travel bag', 'Minimal daily carry']
           };
         }
       }
 
       // 2. Promo / discount / coupon
       if (/promo|coupon|discount|code|offer|sale|suyash15|cheaper off|percent/.test(q)) {
-        const status = promoApplied
-          ? 'SUYASH15 is already active in your bag for 15% off!'
-          : 'You can use code SUYASH15 for 15% off your entire order.';
         return {
           text:
-            status + '\n' +
-            'On top of that, standard shipping is complimentary ($0) on orders over $150.',
+            'Complimentary standard shipping and our lifetime stitching warranty are included on every Suyash Bags order.\n' +
+            'Would you like help picking the right silhouette for your daily carry?',
           actions: [
-            { label: promoApplied ? 'SUYASH15 Active ✓' : 'Apply SUYASH15 (15% off)', type: 'apply-promo' },
-            { label: 'Go to Checkout', type: 'open-bag' }
+            { label: 'Open Carry Bag', type: 'open-bag' }
           ],
-          chips: ['Review my bag', 'Free shipping threshold?', 'Compare all bags']
+          chips: ['Best for college & laptop', 'Weekend travel bag', 'Minimal daily carry']
         };
       }
 
@@ -3506,9 +3506,20 @@
           btn.className = 'ai-mini-btn ai-mini-btn--primary';
           btn.textContent = act.label;
           btn.addEventListener('click', function () {
-            if (act.type === 'open-bag') {
-              switchView('bag');
+            if (act.type === 'open-qv' && act.productId) {
               setChatOpen(false);
+              const card = document.querySelector('.product-card[data-product-id="' + act.productId + '"]');
+              if (card) {
+                card.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+              }
+              openQuickView(act.productId, card || btn);
+            } else if (act.type === 'open-bag') {
+              setChatOpen(false);
+              if (typeof openBagDrawerFn === 'function') {
+                openBagDrawerFn(btn);
+              } else {
+                switchView('bag');
+              }
             } else if (act.type === 'apply-promo') {
               applyPromoFromChat();
               btn.textContent = 'SUYASH15 Applied ✓';
@@ -3547,8 +3558,8 @@
         {
           role: 'bot',
           text:
-            'Hi! I am Suyash AI, your carry specialist.\n' +
-            'Ask me about laptop sizing, travel capacity, waterproof materials, promo codes (try SUYASH15), or jump any bag into 360°.',
+            'Hi! I am Suyash AI, your carry concierge.\n' +
+            'Tap a starter prompt below or tell me what you pack daily—I will match the ideal silhouette and open its gallery for you.',
           products: [],
           actions: []
         }
@@ -3557,6 +3568,82 @@
       appendMessageDOM(history[0]);
       renderChips(DEFAULT_CHIPS);
       saveHistory();
+    }
+
+    function getSmartConciergeReply(clean) {
+      const q = (clean || '').trim().toLowerCase();
+
+      if (/college|campus|laptop|16"|16 inch|commute|school|study|university|backpack|ridgeline/.test(q) && !/tote/.test(q)) {
+        lastProductIds = ['commuter-pack'];
+        return {
+          text:
+            'For college and daily laptop carry, the Ridgeline Commuter Pack 22L is our standout match. ' +
+            'Its suspended padded sleeve holds up to a 16" laptop safely inside weather-sealed waxed canvas with room for notebooks and chargers.',
+          products: ['commuter-pack'],
+          actions: [
+            { label: 'Open Recommended Bag →', type: 'open-qv', productId: 'commuter-pack' }
+          ],
+          chips: ['Weekend travel bag', 'Minimal daily carry', 'Tell me about Metro Tote']
+        };
+      }
+
+      if (/weekend|travel|trip|duffel|cabin|flight|getaway|overnight|40l|harbor/.test(q)) {
+        lastProductIds = ['weekender-duffel'];
+        return {
+          text:
+            'For weekend escapes and cabin carry, go with the Harbor Weekender Duffel 40L. ' +
+            'It packs 3–4 days of outfits, includes a dedicated shoe tunnel, and pairs rugged 18oz canvas with cognac leather handles.',
+          products: ['weekender-duffel'],
+          actions: [
+            { label: 'Open Recommended Bag →', type: 'open-qv', productId: 'weekender-duffel' }
+          ],
+          chips: ['Best for college & laptop', 'Minimal daily carry', 'Open Carry Bag']
+        };
+      }
+
+      if (/minimal|daily carry|lightweight|sling|crossbody|errand|coffee|camera|hands-free|trail/.test(q)) {
+        lastProductIds = ['crossbody-sling'];
+        return {
+          text:
+            'For minimal, hands-free daily carry, the Trail Crossbody Sling 6L keeps everything streamlined. ' +
+            'It fits your 11" tablet, phone, compact camera, and essentials with a magnetic quick-release buckle.',
+          products: ['crossbody-sling'],
+          actions: [
+            { label: 'Open Recommended Bag →', type: 'open-qv', productId: 'crossbody-sling' }
+          ],
+          chips: ['Best for college & laptop', 'Weekend travel bag', 'Tell me about Metro Tote']
+        };
+      }
+
+      if (/tote|metro|office|shoulder|15"|16l/.test(q)) {
+        lastProductIds = ['everyday-tote'];
+        return {
+          text:
+            'The Metro Everyday Zip Tote (16L) brings structured organization to workday carry—complete with a zip top, luggage sleeve, and space for a 15" laptop plus 1L bottle.',
+          products: ['everyday-tote'],
+          actions: [
+            { label: 'Open Recommended Bag →', type: 'open-qv', productId: 'everyday-tote' }
+          ],
+          chips: ['Best for college & laptop', 'Weekend travel bag', 'Minimal daily carry']
+        };
+      }
+
+      const reply = generateAiReply(clean);
+      if (reply && typeof reply.text === 'string') {
+        reply.text = reply.text.replace(/\s*[—·-]?\s*\$\d+(?:\.\d{2})?/g, '');
+      }
+      if (reply && Array.isArray(reply.products) && reply.products.length > 0) {
+        const primaryId = reply.products[0];
+        const actions = Array.isArray(reply.actions) ? reply.actions.slice() : [];
+        const hasOpenQv = actions.some(function (a) {
+          return a && a.type === 'open-qv';
+        });
+        if (!hasOpenQv && CATALOG[primaryId]) {
+          actions.unshift({ label: 'Open Recommended Bag →', type: 'open-qv', productId: primaryId });
+        }
+        reply.actions = actions;
+      }
+      return reply;
     }
 
     function handleUserSubmit(text) {
@@ -3577,7 +3664,7 @@
         if (typingEl && typingEl.parentNode) {
           typingEl.parentNode.removeChild(typingEl);
         }
-        const reply = generateAiReply(clean);
+        const reply = getSmartConciergeReply(clean);
         const botEntry = {
           role: 'bot',
           text: reply.text,
@@ -4127,6 +4214,523 @@
     }
   }
 
+  function initCapacitySimulator() {
+    const simSection = document.getElementById('capacity-simulator');
+    const chipsGrid = document.getElementById('cap-items-grid');
+    const summaryEl = document.getElementById('cap-selected-summary');
+    const metersList = document.getElementById('cap-meters-list');
+    const bestImg = document.getElementById('cap-best-img');
+    const bestTitle = document.getElementById('cap-best-title');
+    const bestStatus = document.getElementById('cap-best-status');
+    const bestDesc = document.getElementById('cap-best-desc');
+    const bestViewBtn = document.getElementById('cap-best-view-btn');
+
+    if (!simSection || !chipsGrid || !metersList) return;
+
+    const PACK_ITEMS = {
+      'laptop-16': { label: '16" Laptop', liters: 3.5, minBagLiters: 18, note: '16" sleeve fit' },
+      'tablet-13': { label: '13" Tablet', liters: 1.8, minBagLiters: 12, note: '13" tablet clearance' },
+      'bottle-1l': { label: '1L Water Bottle', liters: 1.6, minBagLiters: 12, note: 'upright bottle depth' },
+      'tech-pouch': { label: 'Charger & Tech Pouch', liters: 1.5, minBagLiters: 4, note: 'cables & brick' },
+      'notebook': { label: 'Hardcover Notebook', liters: 1.4, minBagLiters: 10, note: 'A5/B5 hardcover' },
+      'headphones': { label: 'Over-Ear Headphones', liters: 2.2, minBagLiters: 6, note: 'protective case' },
+      'clothes-2d': { label: 'Weekend Clothes (2 Days)', liters: 16.5, minBagLiters: 30, note: 'overnight packing' },
+      'umbrella': { label: 'Compact Umbrella', liters: 1.2, minBagLiters: 6, note: 'weather pocket' }
+    };
+
+    const BAGS = [
+      { id: 'crossbody-sling', volumeL: 6, label: 'Trail Crossbody Sling 6L' },
+      { id: 'everyday-tote', volumeL: 16, label: 'Metro Everyday Zip Tote (16L)' },
+      { id: 'commuter-pack', volumeL: 22, label: 'Ridgeline Commuter Pack 22L' },
+      { id: 'weekender-duffel', volumeL: 40, label: 'Harbor Weekender Duffel 40L' }
+    ];
+
+    const selectedSet = new Set(['laptop-16', 'tech-pouch', 'notebook']);
+    let currentBestId = 'commuter-pack';
+
+    function evaluateBag(bagDef, chosenIds, totalLiters) {
+      if (totalLiters === 0) {
+        return {
+          pct: 0,
+          barPct: 0,
+          statusText: 'Empty — Select items above',
+          stateClass: 'is-roomy',
+          fitsCleanly: true
+        };
+      }
+
+      const blockingItem = chosenIds.find(function (key) {
+        return PACK_ITEMS[key] && PACK_ITEMS[key].minBagLiters > bagDef.volumeL;
+      });
+      const rawPct = Math.round((totalLiters / bagDef.volumeL) * 100);
+      const barPct = Math.min(100, blockingItem ? Math.max(rawPct, 96) : rawPct);
+
+      if (blockingItem) {
+        const blocker = PACK_ITEMS[blockingItem];
+        const statusMsg =
+          blockingItem === 'clothes-2d'
+            ? 'Overpacked — Switch to Duffel'
+            : 'Too small for ' + blocker.label;
+        return {
+          pct: Math.max(rawPct, 100),
+          barPct: 100,
+          statusText: statusMsg,
+          stateClass: 'is-overpacked',
+          fitsCleanly: false
+        };
+      }
+
+      if (rawPct > 100) {
+        return {
+          pct: rawPct,
+          barPct: 100,
+          statusText: 'Overpacked — Switch Up',
+          stateClass: 'is-overpacked',
+          fitsCleanly: false
+        };
+      }
+
+      if (rawPct >= 82) {
+        return {
+          pct: rawPct,
+          barPct: barPct,
+          statusText: 'Snug Near-Full Fit',
+          stateClass: 'is-tight',
+          fitsCleanly: true
+        };
+      }
+
+      if (rawPct >= 25) {
+        return {
+          pct: rawPct,
+          barPct: barPct,
+          statusText: 'Comfortable Everyday Fit',
+          stateClass: 'is-comfortable',
+          fitsCleanly: true
+        };
+      }
+
+      return {
+        pct: rawPct,
+        barPct: barPct,
+        statusText: 'Roomy Light Carry',
+        stateClass: 'is-roomy',
+        fitsCleanly: true
+      };
+    }
+
+    function updateSimulator() {
+      const chosenIds = Array.from(selectedSet);
+      let totalLiters = 0;
+      chosenIds.forEach(function (id) {
+        if (PACK_ITEMS[id]) totalLiters += PACK_ITEMS[id].liters;
+      });
+
+      if (summaryEl) {
+        summaryEl.textContent =
+          chosenIds.length + (chosenIds.length === 1 ? ' item' : ' items') + ' · ' + totalLiters.toFixed(1) + ' L packed';
+      }
+
+      const evaluations = BAGS.map(function (bagDef) {
+        return {
+          bagDef: bagDef,
+          evalResult: evaluateBag(bagDef, chosenIds, totalLiters)
+        };
+      });
+
+      let bestMatch = evaluations.find(function (entry) {
+        return entry.evalResult.fitsCleanly && entry.evalResult.pct <= 88;
+      });
+      if (!bestMatch) {
+        bestMatch = evaluations.find(function (entry) {
+          return entry.evalResult.fitsCleanly;
+        });
+      }
+      if (!bestMatch) {
+        bestMatch = evaluations[evaluations.length - 1];
+      }
+
+      currentBestId = bestMatch.bagDef.id;
+      const bestProduct = CATALOG[currentBestId];
+
+      metersList.innerHTML = '';
+      evaluations.forEach(function (entry) {
+        const isBest = entry.bagDef.id === currentBestId;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'cap-meter-card ' + entry.evalResult.stateClass + (isBest ? ' is-best' : '');
+        card.setAttribute('aria-label', 'Inspect ' + entry.bagDef.label + ' — ' + entry.evalResult.statusText);
+
+        const head = document.createElement('div');
+        head.className = 'cap-meter-head';
+
+        const titleWrap = document.createElement('span');
+        titleWrap.className = 'cap-meter-title';
+        titleWrap.textContent = entry.bagDef.label + (isBest ? ' ★ Best Match' : '');
+
+        const pctEl = document.createElement('span');
+        pctEl.className = 'cap-meter-pct tabular-nums';
+        pctEl.textContent = entry.evalResult.pct + '% Full';
+
+        head.appendChild(titleWrap);
+        head.appendChild(pctEl);
+
+        const track = document.createElement('div');
+        track.className = 'cap-meter-track';
+        const fill = document.createElement('div');
+        fill.className = 'cap-meter-fill';
+        fill.style.width = entry.evalResult.barPct + '%';
+        track.appendChild(fill);
+
+        const meta = document.createElement('div');
+        meta.className = 'cap-meter-meta';
+
+        const badge = document.createElement('span');
+        badge.className = 'cap-meter-badge';
+        badge.textContent = entry.evalResult.statusText;
+
+        const capLabel = document.createElement('span');
+        capLabel.textContent = entry.bagDef.volumeL + 'L volume';
+
+        meta.appendChild(badge);
+        meta.appendChild(capLabel);
+
+        card.appendChild(head);
+        card.appendChild(track);
+        card.appendChild(meta);
+
+        card.addEventListener('click', function () {
+          openQuickView(entry.bagDef.id, card);
+        });
+
+        metersList.appendChild(card);
+      });
+
+      if (bestProduct) {
+        if (bestImg) {
+          bestImg.src = bestProduct.img;
+          bestImg.alt = bestProduct.name;
+        }
+        if (bestTitle) {
+          bestTitle.textContent = bestProduct.name;
+        }
+        if (bestStatus) {
+          bestStatus.textContent = bestMatch.evalResult.statusText + ' · ' + bestMatch.evalResult.pct + '% Full';
+        }
+        if (bestDesc) {
+          bestDesc.textContent = chosenIds.length
+            ? bestProduct.description
+            : 'Select your everyday carry items on the left to compare real-world capacity across all silhouettes.';
+        }
+      }
+    }
+
+    chipsGrid.querySelectorAll('.cap-chip[data-pack-id]').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        const packId = chip.getAttribute('data-pack-id');
+        if (!packId || !PACK_ITEMS[packId]) return;
+        if (selectedSet.has(packId)) {
+          selectedSet.delete(packId);
+          chip.classList.remove('is-selected');
+          chip.setAttribute('aria-pressed', 'false');
+        } else {
+          selectedSet.add(packId);
+          chip.classList.add('is-selected');
+          chip.setAttribute('aria-pressed', 'true');
+        }
+        updateSimulator();
+      });
+    });
+
+    if (bestViewBtn) {
+      bestViewBtn.addEventListener('click', function () {
+        if (currentBestId) {
+          openQuickView(currentBestId, bestViewBtn);
+        }
+      });
+    }
+
+    updateSimulator();
+  }
+
+  function initBagDrawer() {
+    const backdrop = document.getElementById('bag-drawer-backdrop');
+    const drawer = document.getElementById('bag-drawer');
+    const closeBtn = document.getElementById('bag-drawer-close');
+    const countBadge = document.getElementById('drawer-bag-count');
+    const listEl = document.getElementById('drawer-bag-list');
+    const wishlistSection = document.getElementById('drawer-wishlist-section');
+    const wishlistList = document.getElementById('drawer-wishlist-list');
+    const waFeedback = document.getElementById('drawer-wa-feedback');
+    const waBtn = document.getElementById('drawer-whatsapp-btn');
+
+    if (!backdrop || !drawer || !listEl) return;
+
+    let lastTrigger = null;
+
+    function openDrawer(triggerEl) {
+      lastTrigger = triggerEl || document.activeElement;
+      renderDrawer();
+      backdrop.classList.remove('hidden');
+      backdrop.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(function () {
+        backdrop.classList.add('is-open');
+      });
+      if (closeBtn) {
+        window.setTimeout(function () {
+          closeBtn.focus();
+        }, 60);
+      }
+    }
+
+    function closeDrawer() {
+      backdrop.classList.remove('is-open');
+      backdrop.setAttribute('aria-hidden', 'true');
+      if (!qvModal || qvModal.classList.contains('hidden')) {
+        document.body.style.overflow = '';
+      }
+      window.setTimeout(function () {
+        if (!backdrop.classList.contains('is-open')) {
+          backdrop.classList.add('hidden');
+        }
+      }, 280);
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
+    }
+
+    function renderDrawer() {
+      const bagIds = Object.keys(bag).filter(function (id) {
+        return CATALOG[id] && bag[id] > 0;
+      });
+      let totalQty = 0;
+      bagIds.forEach(function (id) {
+        totalQty += bag[id];
+      });
+
+      if (countBadge) {
+        countBadge.textContent = totalQty + (totalQty === 1 ? ' item' : ' items');
+      }
+
+      listEl.innerHTML = '';
+      if (!bagIds.length) {
+        const empty = document.createElement('div');
+        empty.className = 'drawer-empty-state';
+        empty.innerHTML =
+          '<span class="material-symbols-outlined icon-xl" aria-hidden="true">shopping_bag</span>' +
+          '<p class="t-body-sm">Your carry bag is currently empty. Add any silhouette from the collection or your saved wishlist.</p>';
+        listEl.appendChild(empty);
+      } else {
+        bagIds.forEach(function (id) {
+          const item = CATALOG[id];
+          const qty = bag[id];
+          const color = selectedColors[id] || item.defaultColor;
+
+          const row = document.createElement('article');
+          row.className = 'drawer-item-row';
+
+          const thumb = document.createElement('div');
+          thumb.className = 'drawer-item-thumb';
+          const img = document.createElement('img');
+          img.src = item.img;
+          img.alt = item.name;
+          thumb.appendChild(img);
+
+          const info = document.createElement('div');
+          info.className = 'drawer-item-info';
+
+          const top = document.createElement('div');
+          top.className = 'drawer-item-top';
+          const nameEl = document.createElement('div');
+          nameEl.className = 'drawer-item-name';
+          nameEl.textContent = item.name;
+          top.appendChild(nameEl);
+
+          const metaEl = document.createElement('div');
+          metaEl.className = 'drawer-item-meta';
+          metaEl.textContent = color + ' · ' + item.capacity;
+
+          const actions = document.createElement('div');
+          actions.className = 'drawer-item-actions';
+
+          const qtyCtrl = document.createElement('div');
+          qtyCtrl.className = 'drawer-qty-controls';
+
+          const decBtn = document.createElement('button');
+          decBtn.type = 'button';
+          decBtn.className = 'drawer-qty-btn';
+          decBtn.setAttribute('aria-label', 'Decrease quantity of ' + item.name);
+          decBtn.textContent = '−';
+          decBtn.addEventListener('click', function () {
+            if (bag[id] <= 1) {
+              delete bag[id];
+            } else {
+              bag[id] -= 1;
+            }
+            saveState();
+            renderBag();
+          });
+
+          const qtyVal = document.createElement('span');
+          qtyVal.className = 'drawer-qty-val';
+          qtyVal.textContent = String(qty);
+
+          const incBtn = document.createElement('button');
+          incBtn.type = 'button';
+          incBtn.className = 'drawer-qty-btn';
+          incBtn.setAttribute('aria-label', 'Increase quantity of ' + item.name);
+          incBtn.textContent = '+';
+          incBtn.addEventListener('click', function () {
+            bag[id] = Math.min(10, (bag[id] || 0) + 1);
+            saveState();
+            renderBag();
+            triggerBagBump();
+          });
+
+          qtyCtrl.appendChild(decBtn);
+          qtyCtrl.appendChild(qtyVal);
+          qtyCtrl.appendChild(incBtn);
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className = 'drawer-remove-btn';
+          removeBtn.textContent = 'Remove';
+          removeBtn.addEventListener('click', function () {
+            delete bag[id];
+            saveState();
+            renderBag();
+          });
+
+          actions.appendChild(qtyCtrl);
+          actions.appendChild(removeBtn);
+
+          info.appendChild(top);
+          info.appendChild(metaEl);
+          info.appendChild(actions);
+
+          row.appendChild(thumb);
+          row.appendChild(info);
+          listEl.appendChild(row);
+        });
+      }
+
+      if (wishlistSection && wishlistList) {
+        const savedIds = Object.keys(wishlist).filter(function (id) {
+          return Boolean(wishlist[id]) && Boolean(CATALOG[id]);
+        });
+        wishlistList.innerHTML = '';
+        wishlistSection.classList.toggle('hidden', savedIds.length === 0);
+
+        savedIds.forEach(function (id) {
+          const item = CATALOG[id];
+          const color = selectedColors[id] || item.defaultColor;
+
+          const card = document.createElement('div');
+          card.className = 'drawer-wishlist-item';
+
+          const wImg = document.createElement('img');
+          wImg.src = item.img;
+          wImg.alt = item.name;
+
+          const copy = document.createElement('div');
+          copy.className = 'drawer-wishlist-copy';
+          const title = document.createElement('strong');
+          title.textContent = item.name;
+          const sub = document.createElement('span');
+          sub.className = 't-body-sm text-muted';
+          sub.textContent = color + ' · ' + item.capacity;
+          copy.appendChild(title);
+          copy.appendChild(sub);
+
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'btn btn-tonal btn-sm';
+          addBtn.textContent = 'Add';
+          addBtn.addEventListener('click', function () {
+            bag[id] = Math.min(10, (bag[id] || 0) + 1);
+            saveState();
+            renderBag();
+            triggerBagBump();
+          });
+
+          card.appendChild(wImg);
+          card.appendChild(copy);
+          card.appendChild(addBtn);
+          wishlistList.appendChild(card);
+        });
+      }
+    }
+
+    onRenderBagDrawer = renderDrawer;
+    openBagDrawerFn = openDrawer;
+
+    document.querySelectorAll('[data-open-bag-drawer]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        openDrawer(btn);
+      });
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeDrawer);
+    }
+
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) {
+        closeDrawer();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && backdrop.classList.contains('is-open')) {
+        closeDrawer();
+      }
+    });
+
+    if (waBtn) {
+      waBtn.addEventListener('click', function () {
+        const bagIds = Object.keys(bag).filter(function (id) {
+          return CATALOG[id] && bag[id] > 0;
+        });
+
+        if (!bagIds.length) {
+          if (waFeedback) {
+            waFeedback.textContent = 'Add at least one bag before sending an inquiry.';
+            waFeedback.classList.remove('hidden');
+          }
+          return;
+        }
+
+        const lines = bagIds.map(function (id) {
+          const item = CATALOG[id];
+          const color = selectedColors[id] || item.defaultColor;
+          return '• ' + bag[id] + '× ' + item.name + ' (' + color + ') — SKU: ' + item.sku;
+        });
+
+        const message =
+          'Hello Suyash Bags! I would like to inquire about ordering:\n\n' +
+          lines.join('\n') +
+          '\n\nPlease share availability and dispatch details.';
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(message).catch(function () {});
+        }
+
+        if (waFeedback) {
+          waFeedback.textContent = 'Order inquiry summary prepared — opening WhatsApp…';
+          waFeedback.classList.remove('hidden');
+        }
+
+        const waUrl = 'https://wa.me/?text=' + encodeURIComponent(message);
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      });
+    }
+
+    renderDrawer();
+  }
+
   // Initialize state on load
   document.body.classList.add('is-shop-view');
   initThemeToggle();
@@ -4137,6 +4741,8 @@
   initModelViewer();
   initVideoExperience();
   initPixelCards();
+  initCapacitySimulator();
+  initBagDrawer();
   initAiChatbot();
   if (promoApplied && promoInput && promoFeedback) {
     promoInput.value = 'SUYASH15';
