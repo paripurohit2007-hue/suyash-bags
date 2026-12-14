@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF3F0">
+  <title>Suyash Bags — Everyday &amp; Travel Carry</title>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('suyash_bags_theme_v1') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', '#1C0E14');
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Roboto+Flex:opsz,slnt,wdth,wght@8..144,-10..0,25..151,100..1000&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Unified Storefront Header -->
+    <header class="site-header">
+      <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
+      <div class="container header-inner">
+        <button type="button" data-nav-view="shop" data-filter="all" class="brand-btn">
+          <img src="images/logo.jpg" alt="Suyash bags logo" class="brand-logo">
+          <span class="t-headline-md">Suyash Bags</span>
+        </button>
+
+        <nav aria-label="Primary navigation" class="primary-nav">
+          <button type="button" data-nav-view="shop" data-filter="all" class="nav-cat-btn t-label-lg is-active">Shop all</button>
+          <button type="button" data-nav-view="shop" data-filter="backpacks" class="nav-cat-btn t-label-lg">Backpacks</button>
+          <button type="button" data-nav-view="shop" data-filter="duffels" class="nav-cat-btn t-label-lg">Duffels</button>
+          <button type="button" data-nav-view="shop" data-filter="totes" class="nav-cat-btn t-label-lg">Totes</button>
+        </nav>
+
+        <div class="header-actions">
+          <button id="header-bag-btn" type="button" data-nav-view="bag" class="header-action-btn">
+            <span class="material-symbols-outlined icon-md" aria-hidden="true">shopping_bag</span>
+            <span id="header-bag-label" class="t-label-lg tabular-nums">Bag (3)</span>
+          </button>
+
+          <button id="theme-toggle-btn" type="button" class="header-action-btn theme-toggle-btn" aria-pressed="false" aria-label="Switch to dark mode" title="Toggle light/dark mode">
+            <span class="theme-icon-stack" aria-hidden="true">
+              <span class="material-symbols-outlined icon-md theme-icon theme-icon--moon">dark_mode</span>
+              <span class="material-symbols-outlined icon-md theme-icon theme-icon--sun">light_mode</span>
+            </span>
+          </button>
+
+          <button id="header-account-btn" type="button" data-nav-view="account" class="header-action-btn">
+            <span class="material-symbols-outlined icon-md" aria-hidden="true">person</span>
+            <span class="t-label-lg header-account-text">Account</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: STOREFRONT / SHOP                                           -->
+    <!-- =================================================================== -->
+    <main id="view-shop" class="container view-main">
+
+      <!-- Editorial Full-Bleed Hero Banner -->
+      <section
+        class="hero-banner hero-banner--fullbleed"
+        aria-label="Featured collection"
+        data-text-cursor
+        data-tc-text="Suyash"
+        data-tc-mode="stamp"
+        data-tc-font-size="28"
+        data-tc-spacing="88"
+        data-tc-max-points="7"
+        data-tc-shrink="0.5"
+        data-tc-fade="0.6"
+        data-tc-smoothing="0.3"
+        data-tc-exit-duration="0.5"
+        data-tc-removal-interval="30"
+        data-tc-follow-mouse-direction="true"
+        data-tc-keep-upright="true"
+        data-tc-random-float="true"
+        data-tc-pop-in="true"
+      >
+        <div class="hero-backdrop-media" aria-hidden="true">
+          <img class="hero-fallback-img" src="images/hero_suyash_bags.jpg" alt="Suyash Bags waxed canvas commuter pack and sand weekender duffel">
+          <video
+            id="hero-bg-video"
+            class="hero-bg-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="images/hero_suyash_bags.jpg"
+          >
+            <source src="images/tote-motion.mp4" type="video/mp4">
+          </video>
+          <div class="hero-plum-scrim"></div>
+        </div>
+        <div class="tc-layer" aria-hidden="true"></div>
+        <div class="container hero-stage-inner">
+          <div class="hero-content">
+            <span class="hero-eyebrow badge-pill t-label-md">2026 Editorial Carry Collection</span>
+            <h1
+              id="hero-pressure-title"
+              class="t-display-lg hero-serif-title text-pressure"
+              data-text-pressure
+              data-tp-flex="false"
+              data-tp-alpha="false"
+              data-tp-stroke="false"
+              data-tp-width="true"
+              data-tp-weight="true"
+              data-tp-italic="true"
+              data-tp-radius="0.5"
+              data-tp-smoothing="0.5"
+              data-tp-idle="wave"
+              data-tp-idle-speed="1"
+              data-tp-click-ripple="true"
+              data-tp-stroke-color="#E4A8AD"
+              data-tp-stroke-width="3"
+              data-tp-min-font-size="40"
+            >Built for daily carry and weekend miles</h1>
+            <p class="t-body-lg hero-subtitle">
+              Weather-resistant waxed canvas, ballistic nylon, and sculpted leather trim—crafted for city commutes, cabin escapes, and poetic everyday travel.
+            </p>
+            <div class="hero-actions">
+              <a href="#catalog-section" class="btn hero-pill-white">
+                <span>Shop Collection</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <button type="button" data-watch-film class="btn hero-pill-glass">
+                <span class="material-symbols-outlined icon-md" aria-hidden="true">play_circle</span>
+                <span>Watch Film</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <svg class="hero-wave-svg" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,44 C320,108 620,6 960,54 C1180,86 1330,66 1440,36 L1440,110 L0,110 Z"></path>
+        </svg>
+      </section>
+
+      <!-- Arch-Shaped Category Silhouette Row -->
+      <section class="category-arch-section" aria-labelledby="arch-cat-heading">
+        <div class="arch-section-header">
+          <span class="badge-pill t-label-md">Silhouettes</span>
+          <h2 id="arch-cat-heading" class="t-headline-md">Shop by carry architecture</h2>
+        </div>
+        <div class="arch-grid">
+          <button type="button" class="arch-card" data-arch-filter="backpacks">
+            <span class="arch-frame">
+              <img src="images/bag_commuter_pack.jpg" alt="Backpacks collection">
+            </span>
+            <span class="arch-label t-headline-md">Backpacks</span>
+          </button>
+          <button type="button" class="arch-card" data-arch-filter="totes">
+            <span class="arch-frame">
+              <img src="images/bag_everyday_tote.jpg" alt="Totes collection">
+            </span>
+            <span class="arch-label t-headline-md">Totes</span>
+          </button>
+          <button type="button" class="arch-card" data-arch-filter="duffels">
+            <span class="arch-frame">
+              <img src="images/bag_weekender_duffel.jpg" alt="Duffels collection">
+            </span>
+            <span class="arch-label t-headline-md">Duffels</span>
+          </button>
+          <button type="button" class="arch-card" data-arch-filter="slings">
+            <span class="arch-frame">
+              <img src="images/bag_crossbody_sling.jpg" alt="Slings collection">
+            </span>
+            <span class="arch-label t-headline-md">Slings</span>
+          </button>
+          <button type="button" class="arch-card" data-arch-filter="all">
+            <span class="arch-frame">
+              <img src="images/hero_suyash_bags.jpg" alt="Everyday carry collection">
+            </span>
+            <span class="arch-label t-headline-md">Everyday</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Suyash Bags Feature Marquee -->
+      <section class="feature-marquee" aria-label="Suyash bags feature highlights">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span class="marquee-item t-label-md">
+              <span class="material-symbols-outlined icon-sm text-primary" aria-hidden="true">water_drop</span>
+              <span>18oz Waxed Cotton Canvas</span>
+            </span>
+            <span class="marquee-sep" aria-hidden="true">·</span>
+            <span class="marquee-item t-label-md">
+              <span class="material-symbols-outlined icon-sm text-primary" aria-hidden="true">laptop_mac</span>
+              <span>16&quot; Padded Laptop Protection</span>
+            </span>
+            <span class="marquee-sep" aria-hidden="true">·</span>
+            <span class="marquee-item t-label-md">
+              <span class="material-symbols-outlined icon-sm text-primary" aria-hidden="true">verified_user</span>
+              <span>2-Year Stitch Warranty</span>
+            </span>
+            <span class="marquee-sep" aria-hidden="true">·</span>
+            <span class="marquee-item t-label-md">
+              <span class="material-symbols-outlined icon-sm text-primary" aria-hidden="true">local_shipping</span>
+              <span>Free Shipping Over $150</span>
+            </span>
+            <span class="marquee-sep" aria-hidden="true">·</span>
+            <span class="marquee-item t-label-md">
+              <span class="material-symbols-outlined icon-sm text-primary" aria-hidden="true">shield</span>
+              <span>Coated YKK Weather Zippers</span>
+            </span>
+            <span class="marquee-sep" aria-hidden="true">·</span>
+            <span class="marquee-item t-label-md">
+              <span class="material-symbols-outlined icon-sm text-primary" aria-hidden="true">luggage</span>
+              <span>Cabin Carry-On Ready</span>
+            </span>
+            <span class="marquee-sep" aria-hidden="true">·</span>
+            <span class="marquee-item t-label-md">
+              <span class="material-symbols-outlined icon-sm text-primary" aria-hidden="true">assignment_return</span>
+              <span>30-Day Hassle-Free Returns</span>
+            </span>
+            <span class="marquee-sep" aria-hidden="true">·</span>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span class="marquee-item t-label-md">
+              <span class="material-symbols-outlined icon-sm text-primary" aria-hidden="true">water_drop</span>
+              <span>18oz Waxed Cotton Canvas</span>
+            </span>
+            <span class="marquee-sep" aria-hidden="true">·</span>
+            <span class="marquee-item t-label-md">
+              <span class="material-symbols-outlined icon-sm text-primary" aria-hidden="true">laptop_mac</span>
+              <span>16&quot; Padded Laptop Protection</span>
+            </span>
+            <span class="marquee-sep" aria-hidden="true">·</span>
+            <span class="marquee-item t-label-md">
+              <span class="material-symbols-outlined icon-sm text-primary" aria-hidden="true">verified_user</span>
+              <span>2-Year Stitch Warranty</span>
+            </span>
+            <span class="marquee-sep" aria-hidden="true">·</span>
+            <span class="marquee-item t-label-md">
+              <span class="material-symbols-outlined icon-sm text-primary" aria-hidden="true">local_shipping</span>
+              <span>Free Shipping Over $150</span>
+            </span>
+            <span class="marquee-sep" aria-hidden="true">·</span>
+            <span class="marquee-item t-label-md">
+              <span class="material-symbols-outlined icon-sm text-primary" aria-hidden="true">shield</span>
+              <span>Coated YKK Weather Zippers</span>
+            </span>
+            <span class="marquee-sep" aria-hidden="true">·</span>
+            <span class="marquee-item t-label-md">
+              <span class="material-symbols-outlined icon-sm text-primary" aria-hidden="true">luggage</span>
+              <span>Cabin Carry-On Ready</span>
+            </span>
+            <span class="marquee-sep" aria-hidden="true">·</span>
+            <span class="marquee-item t-label-md">
+              <span class="material-symbols-outlined icon-sm text-primary" aria-hidden="true">assignment_return</span>
+              <span>30-Day Hassle-Free Returns</span>
+            </span>
+            <span class="marquee-sep" aria-hidden="true">·</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Catalog Section -->
+      <section id="catalog-section" class="catalog-section" aria-labelledby="catalog-heading">
+        <div class="catalog-header">
+          <div>
+            <h2 id="catalog-heading" class="t-headline-md catalog-serif-title">Featured Bags</h2>
+            <p class="t-body-md text-muted">Thoughtful daily silhouettes tailored for effortless movement.</p>
+          </div>
+
+          <div class="catalog-controls">
+            <!-- Category Filter Pills -->
+            <div class="filter-pills" role="group" aria-label="Filter by bag category">
+              <button type="button" data-filter="all" class="filter-pill t-label-md is-active">All bags</button>
+              <button type="button" data-filter="backpacks" class="filter-pill t-label-md">Backpacks</button>
+              <button type="button" data-filter="duffels" class="filter-pill t-label-md">Duffels</button>
+              <button type="button" data-filter="totes" class="filter-pill t-label-md">Totes</button>
+              <button type="button" data-filter="slings" class="filter-pill t-label-md">Slings</button>
+            </div>
+
+            <!-- Live Search & Sort -->
+            <div class="catalog-toolbar">
+              <div class="search-field">
+                <span class="material-symbols-outlined icon-sm search-field-icon" aria-hidden="true">search</span>
+                <input id="catalog-search" type="search" placeholder="Search bags..." aria-label="Search bags" class="input-control search-input">
+                <button id="clear-search-btn" type="button" aria-label="Clear search" class="search-clear-btn hidden">
+                  <span class="material-symbols-outlined icon-sm" aria-hidden="true">close</span>
+                </button>
+              </div>
+
+              <label class="sr-only" for="catalog-sort">Sort bags</label>
+              <select id="catalog-sort" class="input-control sort-select" aria-label="Sort bags">
+                <option value="featured">Sort: Featured</option>
+                <option value="name-asc">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Card Product Grid -->
+        <div id="product-grid" class="product-grid">
+
+          <!-- Product 1 -->
+          <article class="product-card" data-product-id="commuter-pack" data-category="backpacks" data-order="0">
+            <div class="product-card-body">
+              <div class="product-thumb-wrap">
+                <button type="button" class="product-thumb-btn" data-quick-view="commuter-pack" aria-label="Quick view Ridgeline Commuter Pack 22L">
+                  <img src="images/bag_commuter_pack.jpg" alt="Ridgeline Commuter Pack 22L">
+                  <span class="quick-view-pill t-label-md">Quick view</span>
+                </button>
+                <button type="button" class="card-360-btn" data-open-360="commuter-pack" aria-label="View Ridgeline Commuter Pack 22L in 360 degrees" title="360° View">
+                  <span class="material-symbols-outlined icon-sm" aria-hidden="true">360</span>
+                </button>
+                <button type="button" class="wishlist-btn" data-wishlist-id="commuter-pack" aria-pressed="false" aria-label="Save Ridgeline Commuter Pack 22L to wishlist">
+                  <span class="material-symbols-outlined icon-md" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="swatch-row" role="group" aria-label="Color options for Ridgeline Commuter Pack 22L">
+                <button type="button" class="swatch-dot is-active" data-swatch-product="commuter-pack" data-color="Slate Blue" style="--swatch-color: #2C76A5;" aria-pressed="true" aria-label="Slate Blue" title="Slate Blue"></button>
+                <button type="button" class="swatch-dot" data-swatch-product="commuter-pack" data-color="Charcoal Black" style="--swatch-color: #2E3134;" aria-pressed="false" aria-label="Charcoal Black" title="Charcoal Black"></button>
+                <button type="button" class="swatch-dot" data-swatch-product="commuter-pack" data-color="Field Olive" style="--swatch-color: #4F6348;" aria-pressed="false" aria-label="Field Olive" title="Field Olive"></button>
+                <span class="swatch-label t-body-sm text-muted">Slate Blue</span>
+              </div>
+            </div>
+            <div class="product-card-footer">
+              <div class="product-title-col">
+                <h3 class="t-title-md product-card-title">Ridgeline Commuter Pack 22L</h3>
+                <p class="product-specs t-body-sm text-muted">Slate Blue · Waxed Canvas · 16&quot; Laptop Sleeve</p>
+              </div>
+              <button type="button" data-add-id="commuter-pack" class="add-to-bag-btn add-to-bag-btn--circle" aria-label="Add Ridgeline Commuter Pack 22L to bag" title="Add to bag">
+                <span class="material-symbols-outlined icon-md" aria-hidden="true">shopping_bag</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 2 -->
+          <article class="product-card" data-product-id="weekender-duffel" data-category="duffels" data-order="1">
+            <div class="product-card-body">
+              <div class="product-thumb-wrap">
+                <button type="button" class="product-thumb-btn" data-quick-view="weekender-duffel" aria-label="Quick view Harbor Weekender Duffel 40L">
+                  <img src="images/bag_weekender_duffel.jpg" alt="Harbor Weekender Duffel 40L">
+                  <span class="quick-view-pill t-label-md">Quick view</span>
+                </button>
+                <button type="button" class="card-360-btn" data-open-360="weekender-duffel" aria-label="View Harbor Weekender Duffel 40L in 360 degrees" title="360° View">
+                  <span class="material-symbols-outlined icon-sm" aria-hidden="true">360</span>
+                </button>
+                <button type="button" class="wishlist-btn" data-wishlist-id="weekender-duffel" aria-pressed="false" aria-label="Save Harbor Weekender Duffel 40L to wishlist">
+                  <span class="material-symbols-outlined icon-md" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="swatch-row" role="group" aria-label="Color options for Harbor Weekender Duffel 40L">
+                <button type="button" class="swatch-dot is-active" data-swatch-product="weekender-duffel" data-color="Sand Canvas" style="--swatch-color: #C9B393;" aria-pressed="true" aria-label="Sand Canvas" title="Sand Canvas"></button>
+                <button type="button" class="swatch-dot" data-swatch-product="weekender-duffel" data-color="Deep Navy" style="--swatch-color: #1D334A;" aria-pressed="false" aria-label="Deep Navy" title="Deep Navy"></button>
+                <button type="button" class="swatch-dot" data-swatch-product="weekender-duffel" data-color="Espresso Brown" style="--swatch-color: #5C4033;" aria-pressed="false" aria-label="Espresso Brown" title="Espresso Brown"></button>
+                <span class="swatch-label t-body-sm text-muted">Sand Canvas</span>
+              </div>
+            </div>
+            <div class="product-card-footer">
+              <div class="product-title-col">
+                <h3 class="t-title-md product-card-title">Harbor Weekender Duffel 40L</h3>
+                <p class="product-specs t-body-sm text-muted">Sand Canvas · Cognac Trim · Cabin Carry-On</p>
+              </div>
+              <button type="button" data-add-id="weekender-duffel" class="add-to-bag-btn add-to-bag-btn--circle" aria-label="Add Harbor Weekender Duffel 40L to bag" title="Add to bag">
+                <span class="material-symbols-outlined icon-md" aria-hidden="true">shopping_bag</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 3 -->
+          <article class="product-card" data-product-id="everyday-tote" data-category="totes" data-order="2">
+            <div class="product-card-body">
+              <div class="product-thumb-wrap">
+                <button type="button" class="product-thumb-btn" data-quick-view="everyday-tote" aria-label="Quick view Metro Everyday Zip Tote">
+                  <img src="images/bag_everyday_tote.jpg" alt="Metro Everyday Zip Tote">
+                  <span class="quick-view-pill t-label-md">Quick view</span>
+                </button>
+                <button type="button" class="card-360-btn" data-open-360="everyday-tote" aria-label="View Metro Everyday Zip Tote in 360 degrees" title="360° View">
+                  <span class="material-symbols-outlined icon-sm" aria-hidden="true">360</span>
+                </button>
+                <button type="button" class="wishlist-btn" data-wishlist-id="everyday-tote" aria-pressed="false" aria-label="Save Metro Everyday Zip Tote to wishlist">
+                  <span class="material-symbols-outlined icon-md" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="swatch-row" role="group" aria-label="Color options for Metro Everyday Zip Tote">
+                <button type="button" class="swatch-dot is-active" data-swatch-product="everyday-tote" data-color="Deep Navy" style="--swatch-color: #1D334A;" aria-pressed="true" aria-label="Deep Navy" title="Deep Navy"></button>
+                <button type="button" class="swatch-dot" data-swatch-product="everyday-tote" data-color="Storm Gray" style="--swatch-color: #636B73;" aria-pressed="false" aria-label="Storm Gray" title="Storm Gray"></button>
+                <button type="button" class="swatch-dot" data-swatch-product="everyday-tote" data-color="Cerulean Blue" style="--swatch-color: #2C76A5;" aria-pressed="false" aria-label="Cerulean Blue" title="Cerulean Blue"></button>
+                <span class="swatch-label t-body-sm text-muted">Deep Navy</span>
+              </div>
+            </div>
+            <div class="product-card-footer">
+              <div class="product-title-col">
+                <h3 class="t-title-md product-card-title">Metro Everyday Zip Tote</h3>
+                <p class="product-specs t-body-sm text-muted">Deep Navy · Ballistic Nylon · Water-Resistant</p>
+              </div>
+              <button type="button" data-add-id="everyday-tote" class="add-to-bag-btn add-to-bag-btn--circle" aria-label="Add Metro Everyday Zip Tote to bag" title="Add to bag">
+                <span class="material-symbols-outlined icon-md" aria-hidden="true">shopping_bag</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 4 -->
+          <article class="product-card" data-product-id="crossbody-sling" data-category="slings" data-order="3">
+            <div class="product-card-body">
+              <div class="product-thumb-wrap">
+                <button type="button" class="product-thumb-btn" data-quick-view="crossbody-sling" aria-label="Quick view Trail Crossbody Sling 6L">
+                  <img src="images/bag_crossbody_sling.jpg" alt="Trail Crossbody Sling 6L">
+                  <span class="quick-view-pill t-label-md">Quick view</span>
+                </button>
+                <button type="button" class="card-360-btn" data-open-360="crossbody-sling" aria-label="View Trail Crossbody Sling 6L in 360 degrees" title="360° View">
+                  <span class="material-symbols-outlined icon-sm" aria-hidden="true">360</span>
+                </button>
+                <button type="button" class="wishlist-btn" data-wishlist-id="crossbody-sling" aria-pressed="false" aria-label="Save Trail Crossbody Sling 6L to wishlist">
+                  <span class="material-symbols-outlined icon-md" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="swatch-row" role="group" aria-label="Color options for Trail Crossbody Sling 6L">
+                <button type="button" class="swatch-dot is-active" data-swatch-product="crossbody-sling" data-color="Olive Charcoal" style="--swatch-color: #4B5340;" aria-pressed="true" aria-label="Olive Charcoal" title="Olive Charcoal"></button>
+                <button type="button" class="swatch-dot" data-swatch-product="crossbody-sling" data-color="Slate Blue" style="--swatch-color: #2C76A5;" aria-pressed="false" aria-label="Slate Blue" title="Slate Blue"></button>
+                <button type="button" class="swatch-dot" data-swatch-product="crossbody-sling" data-color="Sandstone" style="--swatch-color: #BFA98A;" aria-pressed="false" aria-label="Sandstone" title="Sandstone"></button>
+                <span class="swatch-label t-body-sm text-muted">Olive Charcoal</span>
+              </div>
+            </div>
+            <div class="product-card-footer">
+              <div class="product-title-col">
+                <h3 class="t-title-md product-card-title">Trail Crossbody Sling 6L</h3>
+                <p class="product-specs t-body-sm text-muted">Olive Charcoal · Ripstop · Quick-Release Buckle</p>
+              </div>
+              <button type="button" data-add-id="crossbody-sling" class="add-to-bag-btn add-to-bag-btn--circle" aria-label="Add Trail Crossbody Sling 6L to bag" title="Add to bag">
+                <span class="material-symbols-outlined icon-md" aria-hidden="true">shopping_bag</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+
+        <div id="catalog-empty-state" class="catalog-empty-state hidden">
+          <p class="t-body-md text-muted">No bags matched your current search or filter.</p>
+          <button id="reset-catalog-btn" type="button" class="btn btn-secondary">Reset filters</button>
+        </div>
+      </section>
+
+      <!-- Editorial Lookbook Split Section ("Designed to Move With You") -->
+      <section id="lookbook-section" class="lookbook-section" aria-labelledby="lookbook-heading">
+        <div class="lookbook-grid">
+          <div class="lookbook-media-col">
+            <div class="lookbook-arch-frame">
+              <img id="lookbook-fallback-img" class="lookbook-fallback-img" src="images/bag_everyday_tote.jpg" alt="Everyday carry lookbook">
+              <video
+                id="lookbook-motion-video"
+                class="lookbook-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="images/bag_everyday_tote.jpg"
+              >
+                <source src="images/hero-film.mp4" type="video/mp4">
+              </video>
+
+              <!-- Fit & Scale Toggle -->
+              <button
+                id="lookbook-fit-toggle"
+                type="button"
+                class="lookbook-fit-toggle t-label-md"
+                aria-pressed="false"
+                aria-controls="lookbook-scale-overlay"
+              >
+                <span class="material-symbols-outlined icon-sm" aria-hidden="true">straighten</span>
+                <span>Fit &amp; Scale</span>
+              </button>
+
+              <!-- Translucent Scale Callouts Overlay -->
+              <div id="lookbook-scale-overlay" class="lookbook-scale-overlay" aria-hidden="true">
+                <div class="lookbook-scale-tag lookbook-scale-tag--1">
+                  <span class="material-symbols-outlined icon-sm" aria-hidden="true">aspect_ratio</span>
+                  <span id="lookbook-scale-size">Bag Size: 36 &times; 28 &times; 12 cm</span>
+                </div>
+                <div class="lookbook-scale-tag lookbook-scale-tag--2">
+                  <span class="material-symbols-outlined icon-sm" aria-hidden="true">laptop_mac</span>
+                  <span id="lookbook-scale-fit">Fits: 15&quot; Laptop + 1L Bottle</span>
+                </div>
+                <div class="lookbook-scale-tag lookbook-scale-tag--3">
+                  <span class="material-symbols-outlined icon-sm" aria-hidden="true">accessibility_new</span>
+                  <span id="lookbook-scale-strap">Strap Drop: 26 cm Shoulder Fit</span>
+                </div>
+              </div>
+
+              <!-- Interactive "Shop This Bag" Floating Glassmorphic Pill -->
+              <button id="lookbook-shop-pill" type="button" class="lookbook-shop-pill" data-lookbook-open-qv>
+                <img id="lookbook-pill-img" class="lookbook-pill-thumb" src="images/bag_everyday_tote.jpg" alt="">
+                <span class="lookbook-pill-text">
+                  <span class="lookbook-pill-eyebrow">In Motion &bull; Featured in Look</span>
+                  <span id="lookbook-pill-name" class="lookbook-pill-title">Metro Everyday Zip Tote</span>
+                </span>
+                <span class="lookbook-pill-cta">
+                  <span>View Bag</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lookbook-copy-col">
+            <span class="lookbook-kicker t-label-md">THE LOOKBOOK EDIT</span>
+            <h2 id="lookbook-heading" class="t-display-lg lookbook-serif-title">
+              Designed to Move <em>With You</em>
+            </h2>
+            <p class="t-body-lg text-muted lookbook-desc">
+              Tailored weight distribution, soft-draping canvas, and sculptural leather lines that flow from morning transit to sunset courtyard strolls without a second thought.
+            </p>
+
+            <div class="lookbook-moods-grid" role="tablist" aria-label="Choose a lookbook scene">
+              <button
+                type="button"
+                class="lookbook-mood-card"
+                role="tab"
+                aria-selected="false"
+                data-lookbook-scene="commute"
+                data-scene-video="images/backpack-video.mp4"
+              >
+                <span class="lookbook-mood-arch">
+                  <img src="images/bag_commuter_pack.jpg" alt="Daily Commute backpack carry">
+                </span>
+                <span class="lookbook-mood-title t-label-md">Daily Commute</span>
+                <span class="lookbook-mood-sub t-body-sm text-muted">Commuter Pack 22L</span>
+              </button>
+
+              <button
+                type="button"
+                class="lookbook-mood-card is-active"
+                role="tab"
+                aria-selected="true"
+                data-lookbook-scene="stroll"
+                data-scene-video="images/hero-film.mp4"
+              >
+                <span class="lookbook-mood-arch">
+                  <img src="images/bag_everyday_tote.jpg" alt="City Stroll tote carry">
+                </span>
+                <span class="lookbook-mood-title t-label-md">City Stroll</span>
+                <span class="lookbook-mood-sub t-body-sm text-muted">Everyday Zip Tote</span>
+              </button>
+
+              <button
+                type="button"
+                class="lookbook-mood-card"
+                role="tab"
+                aria-selected="false"
+                data-lookbook-scene="weekend"
+                data-scene-video="images/duffel-video.mp4"
+              >
+                <span class="lookbook-mood-arch">
+                  <img src="images/bag_weekender_duffel.jpg" alt="Weekend Escape weekender duffel">
+                </span>
+                <span class="lookbook-mood-title t-label-md">Weekend Escape</span>
+                <span class="lookbook-mood-sub t-body-sm text-muted">Weekender Duffel 40L</span>
+              </button>
+            </div>
+
+            <!-- Paired Recommended Bag Card -->
+            <div class="lookbook-rec-card" aria-live="polite">
+              <div class="lookbook-rec-top">
+                <img id="lookbook-rec-img" class="lookbook-rec-thumb" src="images/bag_everyday_tote.jpg" alt="Metro Everyday Zip Tote">
+                <div class="lookbook-rec-info">
+                  <span id="lookbook-rec-badge" class="badge-pill t-label-md">Featured Pairing</span>
+                  <h3 id="lookbook-rec-title" class="t-headline-md lookbook-rec-title">Metro Everyday Zip Tote</h3>
+                  <p id="lookbook-rec-specs" class="t-body-sm text-muted">16 Liters &middot; Fits 15&quot; Laptop + 1L Bottle</p>
+                </div>
+              </div>
+              <div class="lookbook-rec-actions">
+                <button id="lookbook-rec-add" type="button" class="add-to-bag-btn btn btn-primary btn-plum-pill" data-add-id="everyday-tote">
+                  <span class="material-symbols-outlined icon-md" aria-hidden="true">shopping_bag</span>
+                  <span>Quick Add to Bag</span>
+                </button>
+                <button id="lookbook-rec-gallery" type="button" class="btn btn-secondary btn-plum-pill" data-lookbook-open-qv>
+                  <span class="material-symbols-outlined icon-md" aria-hidden="true">collections</span>
+                  <span>View Gallery</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Wide Arch-Clipped Editorial Feature Banner with Interactive Video Hotspots -->
+      <section class="editorial-feature-banner" aria-labelledby="editorial-feature-heading">
+        <div class="editorial-arch-wrap">
+          <div class="editorial-arch-media">
+            <img class="editorial-fallback-img" src="images/hero_suyash_bags.jpg" alt="Suyash Bags signature waxed canvas and leather luggage craftsmanship">
+            <video
+              id="editorial-craft-video"
+              class="editorial-craft-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              poster="images/hero_suyash_bags.jpg"
+            >
+              <source src="images/editorial-craft.mp4" type="video/mp4">
+            </video>
+            <div class="editorial-video-tint" aria-hidden="true"></div>
+          </div>
+
+          <div class="hotspot-layer" id="editorial-hotspot-layer">
+            <button
+              type="button"
+              class="hotspot-pin"
+              style="top: 22%; left: 32%;"
+              data-hotspot-title="16-Inch Padded Tech Sleeve"
+              data-hotspot-body="Accessible from the top leather-handled compartment, lined in brushed suede to cradle up to 16-inch laptops."
+              data-hotspot-tag="Top Leather Handle"
+              aria-expanded="false"
+              aria-label="Inspect top-left leather handle and 16-Inch Padded Tech Sleeve"
+            >
+              <span class="hotspot-pulse" aria-hidden="true"></span>
+              <span class="hotspot-symbol" aria-hidden="true">+</span>
+            </button>
+
+            <button
+              type="button"
+              class="hotspot-pin"
+              style="top: 52%; left: 48%;"
+              data-hotspot-title="Brushed Brass Hardware"
+              data-hotspot-body="Solid cast buckles and weather-sealed YKK zippers finished in warm brushed brass for decades of smooth gliding."
+              data-hotspot-tag="Center Brass Zipper"
+              aria-expanded="false"
+              aria-label="Inspect center Brushed Brass Hardware zipper"
+            >
+              <span class="hotspot-pulse" aria-hidden="true"></span>
+              <span class="hotspot-symbol" aria-hidden="true">+</span>
+            </button>
+
+            <button
+              type="button"
+              class="hotspot-pin"
+              style="top: 74%; left: 66%;"
+              data-hotspot-title="Water-Resistant Waxed Canvas"
+              data-hotspot-body="Lower pebbled leather boot and 18oz tightly woven waxed canvas repel sudden rainstorms while developing rich patina."
+              data-hotspot-tag="Lower Pebbled Leather"
+              aria-expanded="false"
+              aria-label="Inspect lower-right pebbled leather and Water-Resistant Waxed Canvas"
+            >
+              <span class="hotspot-pulse" aria-hidden="true"></span>
+              <span class="hotspot-symbol" aria-hidden="true">+</span>
+            </button>
+
+            <div id="editorial-hotspot-card" class="hotspot-spec-card hidden" role="dialog" aria-label="Craftsmanship detail">
+              <div class="hotspot-card-top">
+                <span id="hotspot-card-tag" class="badge-pill t-label-md">Craft Detail</span>
+                <button id="hotspot-card-close" type="button" class="hotspot-close-btn" aria-label="Close detail and resume video">
+                  <span class="material-symbols-outlined icon-sm" aria-hidden="true">close</span>
+                </button>
+              </div>
+              <h3 id="hotspot-card-title" class="t-title-md"></h3>
+              <p id="hotspot-card-body" class="t-body-sm text-muted"></p>
+            </div>
+          </div>
+        </div>
+        <div class="editorial-feature-copy">
+          <span class="badge-pill t-label-md">Maison Craftsmanship</span>
+          <h2 id="editorial-feature-heading" class="t-display-lg editorial-serif-heading">
+            Carry Beautifully, <em>Every Day</em>
+          </h2>
+          <p class="t-body-lg text-muted">
+            Sculpted silhouettes woven from 18oz heritage waxed canvas, subtle rose-patina brass hardware, and storm-sealed seams made to soften gracefully across years of travel.
+          </p>
+          <div>
+            <a href="#studio-360-section" class="btn btn-primary btn-plum-pill">
+              <span>Explore the Edit</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 360° Original Bag Studio Viewer -->
+      <section id="studio-360-section" class="model-viewer-section" aria-labelledby="mv-heading">
+        <div class="mv-info">
+          <span class="badge-pill t-label-md">360&deg; Studio View</span>
+          <h2 id="mv-heading" class="t-headline-md">Explore every bag in 360&deg;</h2>
+          <p class="t-body-md text-muted">
+            Drag left or right, scrub the 360&deg; turntable slider, or switch between all four original Suyash bags.
+          </p>
+
+          <div class="mv-thumbs-strip" role="group" aria-label="Select bag for 360 degree view">
+            <button type="button" class="mv-thumb-btn is-active" data-mv-select="commuter-pack" aria-label="Ridgeline Commuter Pack 22L">
+              <img src="images/bag_commuter_pack.jpg" alt="Ridgeline Commuter Pack 22L">
+              <span class="t-label-sm">Commuter</span>
+            </button>
+            <button type="button" class="mv-thumb-btn" data-mv-select="weekender-duffel" aria-label="Harbor Weekender Duffel 40L">
+              <img src="images/bag_weekender_duffel.jpg" alt="Harbor Weekender Duffel 40L">
+              <span class="t-label-sm">Weekender</span>
+            </button>
+            <button type="button" class="mv-thumb-btn" data-mv-select="everyday-tote" aria-label="Metro Everyday Zip Tote">
+              <img src="images/bag_everyday_tote.jpg" alt="Metro Everyday Zip Tote">
+              <span class="t-label-sm">Zip Tote</span>
+            </button>
+            <button type="button" class="mv-thumb-btn" data-mv-select="crossbody-sling" aria-label="Trail Crossbody Sling 6L">
+              <img src="images/bag_crossbody_sling.jpg" alt="Trail Crossbody Sling 6L">
+              <span class="t-label-sm">Sling 6L</span>
+            </button>
+          </div>
+
+          <div class="mv-active-meta">
+            <div class="mv-meta-row">
+              <span id="mv-active-name" class="t-title-md">Ridgeline Commuter Pack 22L</span>
+              <span id="mv-active-price" class="t-title-md product-price tabular-nums hidden" aria-hidden="true"></span>
+            </div>
+            <span class="t-body-sm text-muted">Color: <strong id="mv-active-color">Slate Blue</strong></span>
+            <div id="mv-swatches" class="swatch-row"></div>
+          </div>
+
+          <div class="mv-cta-row">
+            <button id="mv-add-btn" type="button" data-add-id="commuter-pack" class="btn btn-primary">
+              <span class="material-symbols-outlined icon-md" aria-hidden="true">add_shopping_cart</span>
+              <span>Add to bag</span>
+            </button>
+            <div class="mv-angle-presets" role="group" aria-label="Studio angle presets">
+              <button type="button" class="mv-preset-btn is-active" data-mv-angle="0">Front</button>
+              <button type="button" class="mv-preset-btn" data-mv-angle="90">Side</button>
+              <button type="button" class="mv-preset-btn" data-mv-angle="180">Back</button>
+              <button type="button" class="mv-preset-btn" data-mv-angle="270">Opposite</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mv-stage-wrap">
+          <div
+            id="bag-model-viewer"
+            class="mv-viewer"
+            data-model-viewer
+            data-mv-width="500"
+            data-mv-height="500"
+            data-mv-environment="studio"
+            data-mv-auto-rotate="true"
+          >
+            <div class="mv-turntable">
+              <div id="mv-photo-stage" class="mv-photo-stage">
+                <div class="mv-photo-frame">
+                  <img id="mv-layer-a" class="mv-photo-layer" src="images/bag_commuter_pack.jpg" alt="Ridgeline Commuter Pack 22L 360 studio view" draggable="false">
+                  <img id="mv-layer-b" class="mv-photo-layer" src="images/bag_commuter_pack_90.jpg" alt="" aria-hidden="true" draggable="false">
+                  <div id="mv-sheen" class="mv-sheen" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="mv-floor-shadow" aria-hidden="true"></div>
+              <div id="mv-plinth-ring" class="mv-plinth-ring" aria-hidden="true"></div>
+            </div>
+
+            <div class="mv-hud-top">
+              <span id="mv-angle-badge" class="mv-env-badge t-label-sm tabular-nums">0&deg; &middot; Front</span>
+              <button id="mv-autorotate-btn" type="button" class="mv-hud-btn is-active" aria-pressed="true" aria-label="Toggle auto-rotate">
+                <span class="material-symbols-outlined icon-sm" aria-hidden="true">360</span>
+                <span>Auto-rotate</span>
+              </button>
+            </div>
+
+            <div class="mv-hud-bottom">
+              <label class="mv-slider-wrap" aria-label="360 degree rotation slider">
+                <span class="t-label-sm text-muted">360&deg;</span>
+                <input id="mv-angle-slider" type="range" min="0" max="360" value="0" class="mv-angle-slider">
+              </label>
+              <div class="mv-zoom-group" role="group" aria-label="360 viewer zoom controls">
+                <button id="mv-zoom-out-btn" type="button" class="mv-icon-btn" aria-label="Zoom out">
+                  <span class="material-symbols-outlined icon-sm" aria-hidden="true">remove</span>
+                </button>
+                <button id="mv-zoom-in-btn" type="button" class="mv-icon-btn" aria-label="Zoom in">
+                  <span class="material-symbols-outlined icon-sm" aria-hidden="true">add</span>
+                </button>
+                <button id="mv-reset-btn" type="button" class="mv-icon-btn" aria-label="Reset 360 view">
+                  <span class="material-symbols-outlined icon-sm" aria-hidden="true">restart_alt</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Craft & Deep Plum Trust Strip -->
+      <section class="guarantee-strip trust-plum-bar" aria-label="Brand guarantees">
+        <div
+          class="guarantee-card pixel-card"
+          data-pixel-card
+          data-pc-colors="#E4A8AD,#C4848A,#FAF3F0"
+          data-pc-glow-color="#E4A8AD"
+          data-pc-shape="square"
+          data-pc-origin="center"
+          data-pc-gap="5"
+          data-pc-pixel-size="2"
+          data-pc-speed="35"
+          data-pc-reveal-duration="600"
+          data-pc-spotlight="0.5"
+          data-pc-glow="0.5"
+          data-pc-opacity="0.35"
+          data-pc-fade="0.7"
+          data-pc-trigger="hover"
+          data-pc-radius="24"
+          data-pc-click-pulse="true"
+          data-pc-intro="true"
+          data-pc-theme="dark"
+        >
+          <span class="material-symbols-outlined icon-xl pixel-card-icon" aria-hidden="true">water_drop</span>
+          <div class="guarantee-text">
+            <h3 class="t-title-md">Weather-sealed materials</h3>
+            <p class="t-body-sm text-muted">18oz waxed cotton canvas and coated YKK zippers keep laptops dry in downpours.</p>
+          </div>
+        </div>
+        <div
+          class="guarantee-card pixel-card"
+          data-pixel-card
+          data-pc-colors="#E4A8AD,#C4848A,#FAF3F0"
+          data-pc-glow-color="#E4A8AD"
+          data-pc-shape="square"
+          data-pc-origin="center"
+          data-pc-gap="5"
+          data-pc-pixel-size="2"
+          data-pc-speed="35"
+          data-pc-reveal-duration="600"
+          data-pc-spotlight="0.5"
+          data-pc-glow="0.5"
+          data-pc-opacity="0.35"
+          data-pc-fade="0.7"
+          data-pc-trigger="hover"
+          data-pc-radius="24"
+          data-pc-click-pulse="true"
+          data-pc-intro="true"
+          data-pc-theme="dark"
+        >
+          <span class="material-symbols-outlined icon-xl pixel-card-icon" aria-hidden="true">verified_user</span>
+          <div class="guarantee-text">
+            <h3 class="t-title-md">2-year stitch warranty</h3>
+            <p class="t-body-sm text-muted">Every seam, strap, and buckle is covered for two years of daily use.</p>
+          </div>
+        </div>
+        <div
+          class="guarantee-card pixel-card"
+          data-pixel-card
+          data-pc-colors="#E4A8AD,#C4848A,#FAF3F0"
+          data-pc-glow-color="#E4A8AD"
+          data-pc-shape="square"
+          data-pc-origin="center"
+          data-pc-gap="5"
+          data-pc-pixel-size="2"
+          data-pc-speed="35"
+          data-pc-reveal-duration="600"
+          data-pc-spotlight="0.5"
+          data-pc-glow="0.5"
+          data-pc-opacity="0.35"
+          data-pc-fade="0.7"
+          data-pc-trigger="hover"
+          data-pc-radius="24"
+          data-pc-click-pulse="true"
+          data-pc-intro="true"
+          data-pc-theme="dark"
+        >
+          <span class="material-symbols-outlined icon-xl pixel-card-icon" aria-hidden="true">local_shipping</span>
+          <div class="guarantee-text">
+            <h3 class="t-title-md">Free returns &amp; shipping</h3>
+            <p class="t-body-sm text-muted">Complimentary ground delivery over $150 and 30-day hassle-free returns.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: BAG & CHECKOUT                                              -->
+    <!-- =================================================================== -->
+    <main id="view-bag" class="container view-main view-main--compact hidden">
+      <div class="page-title-bar">
+        <div>
+          <h1 class="t-display-lg">Bag &amp; checkout</h1>
+          <p class="t-body-md text-muted">Review your selected bags and complete your delivery details.</p>
+        </div>
+        <button type="button" data-nav-view="shop" class="btn btn-secondary">
+          <span class="material-symbols-outlined icon-md" aria-hidden="true">arrow_back</span>
+          <span>Continue shopping</span>
+        </button>
+      </div>
+
+      <div class="checkout-grid">
+        <div class="checkout-left">
+
+          <!-- Dynamic Bag Items -->
+          <section class="card" aria-labelledby="bag-heading">
+            <header class="card-header">
+              <h2 id="bag-heading" class="t-title-lg">Your shopping bag</h2>
+              <span id="bag-count-label" class="t-label-md text-muted tabular-nums">3 items</span>
+            </header>
+            <div id="bag-items-list" class="bag-items-list"></div>
+          </section>
+
+          <!-- Contact & Shipping Address -->
+          <section class="card" aria-labelledby="shipping-heading">
+            <header class="card-header">
+              <h2 id="shipping-heading" class="t-title-lg">Contact &amp; shipping address</h2>
+            </header>
+            <div class="form-grid-2">
+              <label class="field span-2">
+                <span class="t-label-md">Email address</span>
+                <div class="input-wrap">
+                  <span class="material-symbols-outlined icon-md input-icon" aria-hidden="true">mail</span>
+                  <input id="checkout-email" type="email" value="aarav.mehta@domain.com" placeholder="you@domain.com" inputmode="email" class="input-control input-control--icon">
+                </div>
+              </label>
+              <label class="field">
+                <span class="t-label-md">First name</span>
+                <input id="checkout-first-name" type="text" value="Aarav" placeholder="First name" class="input-control">
+              </label>
+              <label class="field">
+                <span class="t-label-md">Last name</span>
+                <input id="checkout-last-name" type="text" value="Mehta" placeholder="Last name" class="input-control">
+              </label>
+              <label class="field span-2">
+                <span class="t-label-md">Street address</span>
+                <input id="checkout-street" type="text" value="412 Pine Street, Apt 6B" placeholder="House number and street" class="input-control">
+              </label>
+              <div class="form-grid-3 span-2">
+                <label class="field">
+                  <span class="t-label-md">City</span>
+                  <input id="checkout-city" type="text" value="Seattle" placeholder="City" class="input-control">
+                </label>
+                <label class="field">
+                  <span class="t-label-md">State</span>
+                  <input id="checkout-state" type="text" value="WA" placeholder="State" class="input-control">
+                </label>
+                <label class="field">
+                  <span class="t-label-md">ZIP code</span>
+                  <input id="checkout-zip" type="text" inputmode="numeric" value="98101" placeholder="ZIP" class="input-control tabular-nums">
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- Delivery Speed -->
+          <section class="card" aria-labelledby="delivery-heading">
+            <header class="card-header">
+              <h2 id="delivery-heading" class="t-title-lg">Delivery speed</h2>
+            </header>
+            <div class="shipping-options-grid">
+              <div role="button" tabindex="0" data-shipping-option="standard" data-shipping-cost="0" aria-pressed="true" class="shipping-card is-selected">
+                <header class="shipping-card-header">
+                  <h3 class="t-title-md">Standard shipping</h3>
+                  <span class="t-label-md text-success">Free</span>
+                </header>
+                <p class="t-body-sm text-muted">Arrives in 3–5 business days</p>
+              </div>
+              <div role="button" tabindex="0" data-shipping-option="express" data-shipping-cost="14" aria-pressed="false" class="shipping-card">
+                <header class="shipping-card-header">
+                  <h3 class="t-title-md">Express courier</h3>
+                  <span class="t-label-md tabular-nums">$14.00</span>
+                </header>
+                <p class="t-body-sm text-muted">Guaranteed 2-day delivery</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Payment Details -->
+          <section class="card" aria-labelledby="payment-heading">
+            <header class="card-header">
+              <h2 id="payment-heading" class="t-title-lg">Payment method</h2>
+              <span class="t-label-md text-muted">Saved Visa •••• 4242</span>
+            </header>
+            <div class="form-grid-2">
+              <label class="field span-2">
+                <span class="t-label-md">Card number</span>
+                <div class="input-wrap">
+                  <span class="material-symbols-outlined icon-md input-icon" aria-hidden="true">credit_card</span>
+                  <input type="text" inputmode="numeric" value="4242 •••• •••• 4242" placeholder="1234 5678 9012 3456" class="input-control input-control--icon tabular-nums">
+                </div>
+              </label>
+              <label class="field">
+                <span class="t-label-md">Expiration date</span>
+                <input type="text" inputmode="numeric" value="09 / 28" placeholder="MM / YY" class="input-control tabular-nums">
+              </label>
+              <label class="field">
+                <span class="t-label-md">Security code (CVC)</span>
+                <input type="text" inputmode="numeric" value="842" placeholder="123" class="input-control tabular-nums">
+              </label>
+            </div>
+          </section>
+        </div>
+
+        <!-- Sticky Order Summary -->
+        <aside class="summary-aside">
+          <section class="card card--lg-gap" aria-labelledby="summary-heading">
+            <header class="card-header">
+              <h2 id="summary-heading" class="t-title-lg">Order summary</h2>
+              <span class="t-mono-sm text-muted">USD</span>
+            </header>
+
+            <div class="field">
+              <label for="promo-input" class="t-label-md">Promo code</label>
+              <div class="promo-row">
+                <input id="promo-input" type="text" placeholder="Try SUYASH15" class="input-control input-control--mono">
+                <button id="apply-promo-btn" type="button" class="btn btn-secondary">
+                  <span>Apply code</span>
+                </button>
+              </div>
+              <p id="promo-feedback" class="t-body-sm hidden"></p>
+            </div>
+
+            <dl class="summary-totals">
+              <div class="summary-line">
+                <dt class="t-body-md text-muted">Subtotal</dt>
+                <dd id="summary-subtotal" class="t-body-md tabular-nums">$376.00</dd>
+              </div>
+              <div id="discount-row" class="summary-line hidden">
+                <dt class="t-body-md text-success">Promo discount (15%)</dt>
+                <dd id="summary-discount" class="t-body-md text-success tabular-nums">-$0.00</dd>
+              </div>
+              <div class="summary-line">
+                <dt class="t-body-md text-muted">Shipping</dt>
+                <dd id="summary-shipping" class="t-body-md text-success tabular-nums">Free</dd>
+              </div>
+              <div class="summary-line">
+                <dt class="t-body-md text-muted">Estimated tax (8%)</dt>
+                <dd id="summary-tax" class="t-body-md tabular-nums">$30.08</dd>
+              </div>
+              <div class="summary-total-row">
+                <dt class="t-title-lg">Total</dt>
+                <dd id="summary-total" class="t-headline-md tabular-nums">$406.08</dd>
+              </div>
+            </dl>
+
+            <div class="field">
+              <button id="pay-cta-btn" type="button" class="btn btn-primary btn-primary-lg btn-full">
+                <span class="material-symbols-outlined icon-md" aria-hidden="true">lock</span>
+                <span id="pay-cta-label" class="tabular-nums">Pay $406.08</span>
+              </button>
+              <button id="whatsapp-inquiry-btn" type="button" class="btn btn-whatsapp btn-full">
+                <span class="material-symbols-outlined icon-md" aria-hidden="true">chat</span>
+                <span>Send Inquiry via WhatsApp</span>
+              </button>
+              <p id="whatsapp-feedback" class="t-body-sm text-success hidden" role="status"></p>
+              <p id="order-confirmation" class="order-confirmation-box t-body-sm hidden">
+                Order #SB-4093 confirmed. Tracking details sent to aarav.mehta@domain.com.
+              </p>
+            </div>
+
+            <!-- Trust Signals -->
+            <div class="trust-signals">
+              <div class="trust-signal-item">
+                <span class="material-symbols-outlined icon-md text-primary" aria-hidden="true">local_shipping</span>
+                <span class="t-body-sm text-muted">Free over $150</span>
+              </div>
+              <div class="trust-signal-item">
+                <span class="material-symbols-outlined icon-md text-primary" aria-hidden="true">verified_user</span>
+                <span class="t-body-sm text-muted">2-yr warranty</span>
+              </div>
+              <div class="trust-signal-item">
+                <span class="material-symbols-outlined icon-md text-primary" aria-hidden="true">assignment_return</span>
+                <span class="t-body-sm text-muted">30-day returns</span>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: PROFILE & ACCOUNT SETTINGS                                  -->
+    <!-- =================================================================== -->
+    <main id="view-account" class="container view-main view-main--compact hidden">
+
+      <!-- Identity Header Block -->
+      <section class="profile-identity-card" aria-labelledby="profile-heading">
+        <div class="profile-identity-left">
+          <img src="images/avatar_aarav.jpg" alt="Aarav Mehta portrait" class="profile-avatar">
+          <div class="profile-identity-meta">
+            <div class="profile-name-row">
+              <h1 id="profile-heading" class="t-display-lg">Aarav Mehta</h1>
+              <span class="badge-pill t-label-md">Carry Club Member</span>
+            </div>
+            <p id="profile-subtitle" class="t-body-md text-muted">
+              aarav.mehta@domain.com · Seattle, WA · Member since March 2024
+            </p>
+          </div>
+        </div>
+
+        <button id="sign-out-btn" type="button" class="btn btn-secondary">
+          <span>Sign out</span>
+        </button>
+      </section>
+
+      <div id="account-status-banner" class="inline-feedback t-body-sm text-primary hidden" role="status"></div>
+
+      <!-- Two-Column Settings Grid -->
+      <div class="account-grid">
+
+        <!-- Left Rail: Section Navigation + Latest Order -->
+        <aside class="account-rail">
+          <nav aria-label="Account sections" class="account-nav-card">
+            <a href="#personal-details" class="account-nav-link t-label-lg is-active">
+              <span class="material-symbols-outlined icon-md" aria-hidden="true">badge</span>
+              <span>Personal details</span>
+            </a>
+            <a href="#saved-addresses" class="account-nav-link t-label-lg">
+              <span class="material-symbols-outlined icon-md" aria-hidden="true">location_on</span>
+              <span>Saved addresses</span>
+            </a>
+            <a href="#payment-methods" class="account-nav-link t-label-lg">
+              <span class="material-symbols-outlined icon-md" aria-hidden="true">credit_card</span>
+              <span>Payment methods</span>
+            </a>
+            <a href="#notifications" class="account-nav-link t-label-lg">
+              <span class="material-symbols-outlined icon-md" aria-hidden="true">notifications</span>
+              <span>Notifications</span>
+            </a>
+            <a href="#security-danger" class="account-nav-link t-label-lg">
+              <span class="material-symbols-outlined icon-md" aria-hidden="true">shield</span>
+              <span>Security &amp; account</span>
+            </a>
+          </nav>
+
+          <!-- Latest Order Card -->
+          <section class="card" aria-labelledby="recent-order-heading">
+            <header class="card-header card-header--center">
+              <div>
+                <h2 id="recent-order-heading" class="t-title-md">Latest order</h2>
+                <span class="t-mono-sm text-muted">#SB-4092</span>
+              </div>
+              <span class="badge-pill badge-pill--warning t-label-md">In transit</span>
+            </header>
+
+            <div class="order-summary-mini">
+              <img src="images/bag_commuter_pack.jpg" alt="Ridgeline Commuter Pack 22L" class="order-mini-thumb">
+              <div>
+                <p class="t-body-md">Ridgeline Commuter Pack 22L + 2 more</p>
+                <p class="t-body-sm text-muted tabular-nums">Total $406.08 · Arriving Dec 9</p>
+              </div>
+            </div>
+
+            <footer class="order-mini-footer">
+              <span class="t-body-sm text-muted">UPS Ground</span>
+              <button id="track-package-btn" type="button" class="btn-link">Track package</button>
+            </footer>
+
+            <div id="tracking-details" class="tracking-details-box hidden">
+              <span class="t-label-md">Tracking #1Z999AA10123456784</span>
+              <span class="t-body-sm text-muted">Departed Portland, OR hub · Estimated delivery Dec 9</span>
+            </div>
+          </section>
+        </aside>
+
+        <!-- Right Column: Settings Sections -->
+        <div class="account-sections">
+
+          <!-- 1. Personal Details -->
+          <section id="personal-details" class="card" aria-labelledby="personal-heading">
+            <header class="card-header card-header--col">
+              <h2 id="personal-heading" class="t-title-lg">Personal details</h2>
+              <p class="t-body-sm text-muted">Update your contact information used for order confirmations and warranty claims.</p>
+            </header>
+
+            <div class="form-grid-2">
+              <label class="field">
+                <span class="t-label-md">First name</span>
+                <input id="profile-first-name" type="text" value="Aarav" class="input-control">
+              </label>
+              <label class="field">
+                <span class="t-label-md">Last name</span>
+                <input id="profile-last-name" type="text" value="Mehta" class="input-control">
+              </label>
+              <label class="field">
+                <span class="t-label-md">Email address</span>
+                <div class="input-wrap">
+                  <span class="material-symbols-outlined icon-md input-icon" aria-hidden="true">mail</span>
+                  <input id="profile-email" type="email" value="aarav.mehta@domain.com" inputmode="email" class="input-control input-control--icon">
+                </div>
+              </label>
+              <label class="field">
+                <span class="t-label-md">Phone number</span>
+                <div class="input-wrap">
+                  <span class="material-symbols-outlined icon-md input-icon" aria-hidden="true">call</span>
+                  <input id="profile-phone" type="tel" value="+1 (206) 555-0148" inputmode="tel" class="input-control input-control--icon tabular-nums">
+                </div>
+              </label>
+            </div>
+
+            <footer class="card-footer-actions">
+              <span id="profile-save-status" class="t-body-sm text-success hidden">Personal details saved.</span>
+              <button id="save-profile-btn" type="button" class="btn btn-primary btn-primary-sm">
+                <span>Save changes</span>
+              </button>
+            </footer>
+          </section>
+
+          <!-- 2. Saved Addresses -->
+          <section id="saved-addresses" class="card" aria-labelledby="addresses-heading">
+            <header class="card-header card-header--center">
+              <h2 id="addresses-heading" class="t-title-lg">Saved addresses</h2>
+              <button id="add-address-btn" type="button" class="btn btn-secondary">
+                <span>Add address</span>
+              </button>
+            </header>
+
+            <div id="saved-addresses-grid" class="addresses-grid">
+              <div class="address-card is-default" data-address-id="home">
+                <div>
+                  <div class="shipping-card-header">
+                    <span class="t-title-md">Home</span>
+                    <span class="badge-pill t-label-md address-default-badge">Default</span>
+                  </div>
+                  <p class="t-body-md">412 Pine Street, Apt 6B</p>
+                  <p class="t-body-sm text-muted">Seattle, WA 98101 · United States</p>
+                </div>
+                <div class="address-card-actions">
+                  <button type="button" class="btn-link" data-address-action="use-checkout">Use at checkout</button>
+                  <button type="button" class="btn-link-muted btn-link-danger" data-address-action="remove">Remove</button>
+                </div>
+              </div>
+
+              <div class="address-card" data-address-id="office">
+                <div>
+                  <div class="shipping-card-header">
+                    <span class="t-title-md">Studio Office</span>
+                  </div>
+                  <p class="t-body-md">1201 Third Ave, Suite 1400</p>
+                  <p class="t-body-sm text-muted">Seattle, WA 98101 · United States</p>
+                </div>
+                <div class="address-card-actions">
+                  <button type="button" class="btn-link" data-address-action="set-default">Set as default</button>
+                  <button type="button" class="btn-link-muted" data-address-action="use-checkout">Use at checkout</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Saved Payment Methods -->
+          <section id="payment-methods" class="card" aria-labelledby="payments-heading">
+            <header class="card-header card-header--center">
+              <h2 id="payments-heading" class="t-title-lg">Saved payment methods</h2>
+              <button id="add-card-btn" type="button" class="btn btn-secondary">
+                <span>Add card</span>
+              </button>
+            </header>
+
+            <div class="payment-method-box">
+              <div class="payment-method-left">
+                <div class="card-brand-icon">
+                  <span class="material-symbols-outlined icon-lg text-primary" aria-hidden="true">credit_card</span>
+                </div>
+                <div>
+                  <div class="profile-name-row">
+                    <span class="t-title-md tabular-nums">Visa ending in 4242</span>
+                    <span class="badge-pill t-label-md">Default</span>
+                  </div>
+                  <span id="saved-card-expiry" class="t-body-sm text-muted tabular-nums">Expires 09 / 2028 · Billing matches Home address</span>
+                </div>
+              </div>
+              <button id="update-expiry-btn" type="button" class="btn-link">Update expiry</button>
+            </div>
+          </section>
+
+          <!-- 4. Notifications & Preferences -->
+          <section id="notifications" class="card" aria-labelledby="notifications-heading">
+            <header class="card-header">
+              <h2 id="notifications-heading" class="t-title-lg">Notifications &amp; preferences</h2>
+            </header>
+
+            <div class="pref-list">
+              <div class="pref-row">
+                <div>
+                  <div class="t-title-md">Order &amp; delivery updates</div>
+                  <div class="t-body-sm text-muted">Email and SMS alerts when your bag ships or arrives.</div>
+                </div>
+                <button type="button" role="switch" aria-checked="true" aria-label="Toggle order and delivery updates" class="pref-switch">
+                  <span class="pref-switch-knob"></span>
+                </button>
+              </div>
+
+              <div class="pref-row">
+                <div>
+                  <div class="t-title-md">Restock alerts</div>
+                  <div class="t-body-sm text-muted">Notify me when saved limited-batch canvas colors return.</div>
+                </div>
+                <button type="button" role="switch" aria-checked="true" aria-label="Toggle restock alerts" class="pref-switch">
+                  <span class="pref-switch-knob"></span>
+                </button>
+              </div>
+
+              <div class="pref-row">
+                <div>
+                  <div class="t-title-md">Seasonal releases &amp; notes</div>
+                  <div class="t-body-sm text-muted">Occasional dispatches on new bag silhouettes and care guides.</div>
+                </div>
+                <button type="button" role="switch" aria-checked="false" aria-label="Toggle seasonal releases" class="pref-switch">
+                  <span class="pref-switch-knob"></span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. Security & Danger Zone -->
+          <section id="security-danger" class="card" aria-labelledby="security-heading">
+            <header class="card-header">
+              <h2 id="security-heading" class="t-title-lg">Security &amp; account</h2>
+            </header>
+
+            <div class="security-row">
+              <div>
+                <div class="t-title-md">Password &amp; active sessions</div>
+                <div class="t-body-sm text-muted">Last password update 4 months ago · 2 active sessions</div>
+              </div>
+              <button id="reset-password-btn" type="button" class="btn btn-secondary">
+                <span>Reset password</span>
+              </button>
+            </div>
+
+            <div class="security-row security-row--divider">
+              <div>
+                <div class="t-title-md text-error">Delete account</div>
+                <div class="t-body-sm text-muted">Permanently remove your saved addresses, bag history, and warranty records.</div>
+              </div>
+              <button id="delete-account-btn" type="button" class="btn btn-destructive">
+                <span>Delete account</span>
+              </button>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- Shared Storefront Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="images/logo.jpg" alt="Suyash Bags" class="footer-logo">
+          <span class="t-body-sm text-muted">&copy; 2026 Suyash Bags · Everyday carry &amp; travel goods</span>
+        </div>
+        <div class="footer-links">
+          <button type="button" data-nav-view="shop" data-filter="all" class="footer-link t-label-md">Shop</button>
+          <button type="button" data-nav-view="bag" class="footer-link t-label-md">Bag &amp; checkout</button>
+          <button type="button" data-nav-view="account" class="footer-link t-label-md">Account</button>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Quick View Modal — Interactive Swipe Gallery + Product Video -->
+  <div id="quick-view-modal" class="qv-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+    <div class="qv-dialog">
+      <button id="qv-close-btn" type="button" class="qv-close-btn" aria-label="Close quick view">
+        <span class="material-symbols-outlined icon-lg" aria-hidden="true">close</span>
+      </button>
+
+      <div class="qv-grid">
+        <div class="qv-gallery-col">
+          <div id="qv-gallery-viewport" class="qv-media qv-gallery-viewport">
+            <div id="qv-gallery-track" class="qv-gallery-track"></div>
+
+            <button id="qv-prev-btn" type="button" class="qv-arrow-btn qv-arrow-btn--prev" aria-label="Previous media slide">
+              <span class="material-symbols-outlined icon-md" aria-hidden="true">chevron_left</span>
+            </button>
+            <button id="qv-next-btn" type="button" class="qv-arrow-btn qv-arrow-btn--next" aria-label="Next media slide">
+              <span class="material-symbols-outlined icon-md" aria-hidden="true">chevron_right</span>
+            </button>
+
+            <span id="qv-slide-counter" class="qv-slide-counter t-label-md tabular-nums">1 / 5</span>
+          </div>
+
+          <div id="qv-thumbs" class="qv-thumbs" role="tablist" aria-label="Product gallery thumbnails"></div>
+        </div>
+
+        <div class="qv-content">
+          <div class="qv-meta-top">
+            <span id="qv-category" class="badge-pill t-label-md">Backpacks</span>
+            <span id="qv-sku" class="t-mono-sm text-muted">SB-CMP-22</span>
+          </div>
+
+          <div>
+            <h2 id="qv-title" class="t-headline-md qv-editorial-title">Ridgeline Commuter Pack 22L</h2>
+            <p id="qv-price" class="t-title-lg product-price tabular-nums hidden" aria-hidden="true"></p>
+          </div>
+
+          <p id="qv-description" class="t-body-md text-muted"></p>
+
+          <dl class="qv-specs-list">
+            <div class="qv-spec-row">
+              <dt class="t-label-md text-muted">Capacity</dt>
+              <dd id="qv-capacity" class="t-body-md tabular-nums">22L</dd>
+            </div>
+            <div class="qv-spec-row">
+              <dt class="t-label-md text-muted">Dimensions</dt>
+              <dd id="qv-dimensions" class="t-body-md tabular-nums"></dd>
+            </div>
+            <div class="qv-spec-row">
+              <dt class="t-label-md text-muted">Material</dt>
+              <dd id="qv-material" class="t-body-md"></dd>
+            </div>
+            <div class="qv-spec-row">
+              <dt class="t-label-md text-muted">Craft Fit</dt>
+              <dd id="qv-fit" class="t-body-md"></dd>
+            </div>
+          </dl>
+
+          <div class="field">
+            <span class="t-label-md">Shade: <span id="qv-color-name" class="text-muted">Slate Blue</span></span>
+            <div id="qv-swatches" class="swatch-row"></div>
+          </div>
+
+          <div class="qv-actions">
+            <button id="qv-add-btn" type="button" class="btn btn-primary btn-plum-pill qv-add-cta">
+              <span class="material-symbols-outlined icon-md" aria-hidden="true">shopping_bag</span>
+              <span>Add to Bag</span>
+            </button>
+            <button id="qv-ask-ai-btn" type="button" class="btn btn-secondary btn-plum-pill qv-ai-cta">
+              <span class="material-symbols-outlined icon-md" aria-hidden="true">auto_awesome</span>
+              <span>Ask Suyash AI</span>
+            </button>
+            <button id="qv-wishlist-btn" type="button" class="btn btn-secondary qv-wishlist-btn" aria-pressed="false" aria-label="Save to wishlist">
+              <span class="material-symbols-outlined icon-md" aria-hidden="true">favorite</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Editorial Film Modal -->
+  <div id="film-modal" class="film-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Suyash Bags Editorial Brand Film">
+    <div class="film-modal-shell">
+      <div class="film-modal-topbar">
+        <div class="film-modal-brand">
+          <span class="badge-pill t-label-md">Maison Suyash · 2026 Film</span>
+          <span class="t-title-md film-modal-title">Built for Daily Carry &amp; Weekend Miles</span>
+        </div>
+        <button id="film-close-btn" type="button" class="film-close-btn" aria-label="Close film modal">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="film-video-stage">
+        <video
+          id="film-modal-video"
+          class="film-modal-video"
+          playsinline
+          loop
+          preload="metadata"
+          poster="images/hero_suyash_bags.jpg"
+        >
+          <source src="images/hero-film.mp4" type="video/mp4">
+        </video>
+        <div id="film-fallback-poster" class="film-fallback-poster hidden">
+          <img src="images/hero_suyash_bags.jpg" alt="Suyash Bags film poster">
+        </div>
+      </div>
+
+      <div class="film-controls-bar">
+        <button id="film-play-btn" type="button" class="film-ctrl-btn" aria-label="Play or pause film">
+          <span class="material-symbols-outlined icon-md" aria-hidden="true">pause</span>
+        </button>
+        <div id="film-progress-track" class="film-progress-track" role="slider" aria-label="Film timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+          <div id="film-progress-fill" class="film-progress-fill"></div>
+        </div>
+        <span id="film-time-label" class="t-mono-sm film-time-label tabular-nums">0:00</span>
+        <button id="film-mute-btn" type="button" class="film-ctrl-btn" aria-label="Mute or unmute sound">
+          <span class="material-symbols-outlined icon-md" aria-hidden="true">volume_up</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Suyash AI Bag Concierge Chatbot -->
+  <div class="ai-chat-widget" id="ai-chat-widget">
+    <section
+      id="ai-chat-panel"
+      class="ai-chat-panel hidden"
+      role="dialog"
+      aria-label="Suyash AI Bag Concierge"
+      aria-hidden="true"
+    >
+      <header class="ai-chat-header">
+        <div class="ai-chat-identity">
+          <div class="ai-chat-avatar" aria-hidden="true">
+            <span class="material-symbols-outlined icon-md">auto_awesome</span>
+          </div>
+          <div>
+            <h2 class="t-title-md ai-chat-title">Suyash AI</h2>
+            <p class="ai-chat-status">
+              <span class="ai-status-dot" aria-hidden="true"></span>
+              <span>Carry Concierge · Online</span>
+            </p>
+          </div>
+        </div>
+        <div class="ai-chat-header-actions">
+          <button
+            id="ai-chat-clear-btn"
+            type="button"
+            class="ai-icon-btn"
+            title="Start new conversation"
+            aria-label="Clear chat history"
+          >
+            <span class="material-symbols-outlined icon-sm" aria-hidden="true">refresh</span>
+          </button>
+          <button
+            id="ai-chat-close-btn"
+            type="button"
+            class="ai-icon-btn"
+            title="Minimize assistant"
+            aria-label="Close AI assistant"
+          >
+            <span class="material-symbols-outlined icon-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="ai-chat-messages" class="ai-chat-messages" role="log" aria-live="polite"></div>
+
+      <div id="ai-chat-chips" class="ai-chat-chips" role="group" aria-label="Suggested questions"></div>
+
+      <form id="ai-chat-form" class="ai-chat-form" autocomplete="off">
+        <input
+          id="ai-chat-input"
+          type="text"
+          class="ai-chat-input"
+          placeholder="Ask about laptop fit, trips, promos, or bags..."
+          aria-label="Ask Suyash AI a question"
+          maxlength="320"
+        >
+        <button id="ai-chat-send-btn" type="submit" class="ai-send-btn" aria-label="Send message">
+          <span class="material-symbols-outlined icon-md" aria-hidden="true">arrow_upward</span>
+        </button>
+      </form>
+    </section>
+
+    <button
+      id="ai-chat-fab"
+      type="button"
+      class="ai-chat-fab"
+      aria-expanded="false"
+      aria-controls="ai-chat-panel"
+      aria-label="Open Suyash AI bag assistant"
+    >
+      <span class="ai-fab-pulse" aria-hidden="true"></span>
+      <span class="material-symbols-outlined icon-md ai-fab-icon" aria-hidden="true">auto_awesome</span>
+      <span class="ai-fab-label t-label-md">Ask Suyash AI</span>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
